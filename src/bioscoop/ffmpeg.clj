@@ -1,12 +1,11 @@
 (ns bioscoop.ffmpeg
   (:require [clojure.java.io :as io]
-            [clojure.string :as str]
-            [clojure.tools.logging :as log])
+            [clojure.string :as str])
   (:import [java.lang ProcessBuilder ProcessBuilder$Redirect]))
 
 (def ffmpeg-bin (System/getProperty "ffmpeg.bin" "/usr/bin/ffmpeg"))
 (def ffplay-bin (System/getProperty "ffplay.bin" "/usr/bin/ffplay"))
-(def ffprobe-bin (System/getProperty "ffprobe.bin" "/usr/bin/ffprobe") )
+(def ffprobe-bin (System/getProperty "ffprobe.bin" "/usr/bin/ffprobe"))
 
 (defn- device-list [device]
   (cond
@@ -14,40 +13,36 @@
     (sequential? device) device
     :else [device]))
 
+(defn- encoding-args [opts]
+  (cond
+    (nil? opts)        []
+    (string? opts)     (->> (str/trim opts)
+                            (#(str/split % #"\s+"))
+                            (remove str/blank?))
+    (sequential? opts) (mapv str opts)
+    :else              (throw (ex-info "Invalid :encoding-options" {:encoding-options opts}))))
+
 (defn build-command
   "Build the FFmpeg argument vector without starting a process.
 
-  Global hardware-device options are emitted before inputs, with
-  -init_hw_device preceding -filter_hw_device."
-  [{:keys [filtergraph maps out-filename gop preset
-           init-hw-device filter-hw-device t]
-    :or {out-filename "output.mp4"
-         preset []}}
+  Emits the fixed framing (binary, -y -nostdin -hide_banner), then global
+  hardware-device options before the inputs (-init_hw_device preceding
+  -filter_hw_device), followed by the inputs, -filter_complex, :maps, and
+  finally :encoding-options immediately before the output filename."
+  [{:keys [filtergraph maps out-filename
+           init-hw-device filter-hw-device encoding-options]
+    :or {out-filename "output.mp4"}}
    inputs]
-  (let [presets {:h264 ["-c:v" "libx264" "-preset" "slow" "-crf" "18" "-pix_fmt" "yuv420p"]
-                 :h265 ["-c:v" "libx265" "-tag:v" "hvc1" "-preset" "slow" "-crf" "18"]
-                 :av1 ["-c:v" "libsvtav1" "-preset" "5" "-crf" "18"]
-                 :progressive ["-movflags" "+faststart"]}
-        resolve-presets (fn [preset]
-                          (let [ks (cond (keyword? preset) [preset]
-                                         (string? preset) [(keyword preset)]
-                                         :else preset)]
-                            (mapcat (fn [k]
-                                      (or (get presets k)
-                                          (throw (ex-info "Unknown preset" {:preset k :known (keys presets)}))))
-                                    ks)))]
-    (-> [ffmpeg-bin "-y" "-nostdin" "-hide_banner"]
-        (into (mapcat (fn [device]
-                        ["-init_hw_device" (str device)])
-                      (device-list init-hw-device)))
-        (into (when filter-hw-device ["-filter_hw_device" (str filter-hw-device)]))
-        (into (interleave (repeat "-i") inputs))
-        (conj "-filter_complex" filtergraph)
-        (into maps)
-        (into (when gop ["-g" (str gop)]))
-        (into (resolve-presets preset))
-        (into (when (some? t) ["-t" (str t)]))
-        (conj out-filename))))
+  (-> [ffmpeg-bin "-y" "-nostdin" "-hide_banner"]
+     (into (mapcat (fn [device]
+                     ["-init_hw_device" (str device)])
+                   (device-list init-hw-device)))
+     (into (when filter-hw-device ["-filter_hw_device" (str filter-hw-device)]))
+     (into (interleave (repeat "-i") inputs))
+     (conj "-filter_complex" filtergraph)
+     (into maps)
+     (into (encoding-args encoding-options))
+     (conj out-filename)))
 
 (defn with-inputs
   "Start an FFmpeg process with inputs and a filtergraph.
@@ -55,7 +50,7 @@
   Usage:
     (with-inputs {:filtergraph \"[0:v]scale=1280:-2[v]\"
                   :maps [\"-map\" \"[v]\"]
-                  :preset [:h264 :progressive]}
+                  :encoding-options \"-preset slow -t 10\"}
       \"in.mp4\")
 
   Inputs are strings (paths or URLs), given as separate arguments or as
@@ -70,16 +65,14 @@
                     Must already exist. Relative input paths are resolved
                     against it, not against the JVM's working directory.
     :out-filename - Output file, relative to :out-dir (default: \"output.mp4\")
-    :preset       - A keyword or vector of keywords selecting output options
-                    (default: none, so ffmpeg's own defaults apply):
-                      :h264        libx264, slow, crf 18, yuv420p
-                      :h265        libx265, slow, crf 18, hvc1 tag
-                      :av1         libsvtav1, preset 5, crf 18
-                      :progressive -movflags +faststart (MP4/MOV outputs only;
-                                   ffmpeg fails on other containers)
-                    Presets are applied in order, so for duplicate options the
-                    later preset wins. Unknown presets throw ex-info.
-    :gop          - Keyframe interval, passed as -g
+    :encoding-options - Output/encoding options, inserted verbatim just before
+                        the output filename. Accepts either a string, split on
+                        whitespace (no quoting), e.g. \"-crf 25 -preset slow\", or
+                        a vector of strings, e.g. [\"-c:v\" \"libx264\" \"-preset\"
+                        \"slow\" \"-crf\" \"18\" \"-pix_fmt\" \"yuv420p\"]. This is
+                        where codec, quality, and output options belong: -c:v,
+                        -crf, -g, -t, -movflags, etc. Ready-made vectors are
+                        available in `presets`, e.g. (:h264 presets).
     :init-hw-device - Global hardware device declaration, passed as
                       -init_hw_device. Accepts a string or a collection of
                       strings, allowing multiple initialized devices.
@@ -89,16 +82,13 @@
                         device.
     :verbose      - Print the full command (as a vector of arguments)
     :blocking     - Wait for ffmpeg to exit before returning
-    :t            - Output duration limit, passed as -t before the output
-                    filename. Processing stops once the output reaches this
-                    duration. Accepts a number or a duration string.  
 
   Output files are overwritten (-y). stdout and stderr are merged into
   bioscoop.log inside :out-dir.
-  
+
   Returns the java.lang.Process. Stop it with (.destroy p), (.isAlive
   p) to check if running, (.exitValue p) to inspect the outcome."
-  
+
   [{:keys [out-dir verbose blocking]
     :or {out-dir (System/getProperty "java.io.tmpdir")
          verbose false
@@ -116,6 +106,11 @@
           process (.start pb)]
       (when blocking (.waitFor process))
       process)))
+
+(def presets {:h264 ["-c:v" "libx264" "-preset" "slow" "-crf" "18" "-pix_fmt" "yuv420p"]
+              :h265 ["-c:v" "libx265" "-tag:v" "hvc1" "-preset" "slow" "-crf" "18"]
+              :av1 ["-c:v" "libsvtav1" "-preset" "5" "-crf" "18"]
+              :progressive ["-movflags" "+faststart"]})
 
 (comment
   ;; Scenario 1: Duck music with voice (audio only)
@@ -148,10 +143,18 @@
      :maps ["-map" "[out]"]
      :init-hw-device "vulkan=vk:0"
      :filter-hw-device "vk"
-     :preset [:h264]}
+     :encoding-options (:h264 presets)}
     "input.mp4")
   
   ;; Destroy process when done
   (let [proc (with-inputs {} "input1" "input2")]
     ;; ... do work ...
     (.destroy proc)))
+
+(comment (defn- encoding-args [opts] ;; Matches a run of unquoted | "double-quoted" | 'single-quoted' fragments, then strips the quote chars
+           (cond
+             (nil? opts)        []
+             (string? opts)     (->> (re-seq #"(?:[^\s\"']+|\"[^\"]*\"|'[^']*')+" opts)
+                                   (map #(str/replace % #"[\"']" "")))
+             (sequential? opts) (mapv str opts)
+             :else (throw (ex-info "Invalid :encoding-options" {:encoding-options opts})))))
