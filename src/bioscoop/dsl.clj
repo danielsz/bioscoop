@@ -104,8 +104,14 @@
 
 (defn- apply-resolved
   [op args env]
-  (if (instance? Lambda op)
+  (cond
+    (instance? Lambda op)
     (apply-lambda op args env)
+
+    (fn? op)
+    (apply op args)
+
+    :else
     (let [resolved (resolve-function op env)]
       (if (seq args) (resolved args env) (resolved nil env)))))
 
