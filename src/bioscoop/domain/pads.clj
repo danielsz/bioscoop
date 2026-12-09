@@ -142,6 +142,13 @@
   {:inputs  (repeat-pads (opt options :inputs 2) :audio)
    :outputs (:outputs entry)})
 
+(defn- afir-rule
+  "Rule for afir: one main audio input plus `nbirs` IR inputs
+  (FFmpeg default 1)."
+  [entry options]
+  {:inputs  (repeat-pads (inc (opt options :nbirs 1)) :audio)
+   :outputs (:outputs entry)})
+
 (def ^:private rules
   "Per-filter rules for option-dependent pad counts.
 
@@ -155,7 +162,8 @@
    "amix"    amix-rule
    "hstack"  stack-rule
    "vstack"  stack-rule
-   "xstack"  stack-rule})
+   "xstack"  stack-rule
+   "afir"    afir-rule})
 
 ;;; Resolution
 
