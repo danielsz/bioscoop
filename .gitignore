@@ -6,3 +6,5 @@
 /resources/logo.png
 /resources/logo.xcf
 /*.md
+
+/.jolt/

@@ -1,0 +1,3016 @@
+{:avfilter-version 788580,
+ :avfilter-version-string "12.8.100",
+ :ffmpeg-version "n9.1",
+ :filter-count 567,
+ :filters
+ {"a3dscope"
+  {:description "Convert input audio to 3d scope video output.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :video}]},
+  "aap"
+  {:description
+   "Apply Affine Projection algorithm to first audio stream.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "input", :media :audio} {:name "desired", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "abench"
+  {:description "Benchmark part of a filtergraph.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "abitscope"
+  {:description "Convert input audio to audio bit scope video output.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :video}]},
+  "abuffer"
+  {:description
+   "Buffer audio frames, and make them accessible to the filterchain.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :audio}]},
+  "abuffersink"
+  {:description
+   "Buffer audio frames, and make them available to the end of the filter graph.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs []},
+  "acompressor"
+  {:description "Audio compressor.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "acontrast"
+  {:description
+   "Simple audio dynamic range compression/expansion filter.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "acopy"
+  {:description "Copy the input audio unchanged to the output.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "acrossfade"
+  {:description "Cross fade two input audio streams.",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :audio}]},
+  "acrossover"
+  {:description "Split audio into per-bands streams.",
+   :flags #{:dynamic-outputs :slice-threads},
+   :inputs [{:name "default", :media :audio}],
+   :outputs []},
+  "acrusher"
+  {:description "Reduce audio bit resolution.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "acue"
+  {:description "Delay filtering to match a cue.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "addroi"
+  {:description "Add region of interest to frame.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "adeclick"
+  {:description "Remove impulsive noise from input audio.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "adeclip"
+  {:description "Remove clipping from input audio.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "adecorrelate"
+  {:description "Apply decorrelation to input audio.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "adelay"
+  {:description "Delay one or more audio channels.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "adenorm"
+  {:description
+   "Remedy denormals by adding extremely low-level noise.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "aderivative"
+  {:description "Compute derivative of input audio.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "adrawgraph"
+  {:description "Draw a graph using input audio metadata.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :video}]},
+  "adrc"
+  {:description "Audio Spectral Dynamic Range Controller.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "adynamicequalizer"
+  {:description "Apply Dynamic Equalization of input audio.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "adynamicsmooth"
+  {:description "Apply Dynamic Smoothing of input audio.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "aecho"
+  {:description "Add echoing to the audio.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "aemphasis"
+  {:description "Audio emphasis.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "aeval"
+  {:description
+   "Filter audio signal according to a specified expression.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "aevalsrc"
+  {:description "Generate an audio signal generated by an expression.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :audio}]},
+  "aexciter"
+  {:description "Enhance high frequency part of audio.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "afade"
+  {:description "Fade in/out input audio.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "afdelaysrc"
+  {:description "Generate a Fractional delay FIR coefficients.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :audio}]},
+  "afftdn"
+  {:description "Denoise audio samples using FFT.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "afftfilt"
+  {:description
+   "Apply arbitrary expressions to samples in frequency domain.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "afir"
+  {:description
+   "Apply Finite Impulse Response filter with supplied coefficients in additional stream(s).",
+   :flags #{:dynamic-inputs :slice-threads :support-timeline-internal},
+   :inputs [],
+   :outputs [{:name "default", :media :audio}]},
+  "afireqsrc"
+  {:description "Generate a FIR equalizer coefficients audio stream.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :audio}]},
+  "afirsrc"
+  {:description "Generate a FIR coefficients audio stream.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :audio}]},
+  "aformat"
+  {:description
+   "Convert the input audio to one of the specified formats.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "afreqshift"
+  {:description "Apply frequency shifting to input audio.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "afwtdn"
+  {:description "Denoise audio stream using Wavelets.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "agate"
+  {:description "Audio gate.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "agraphmonitor"
+  {:description "Show various filtergraph stats.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :video}]},
+  "ahistogram"
+  {:description "Convert input audio to histogram video output.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :video}]},
+  "aiir"
+  {:description
+   "Apply Infinite Impulse Response filter with supplied coefficients.",
+   :flags #{:dynamic-outputs :slice-threads},
+   :inputs [{:name "default", :media :audio}],
+   :outputs []},
+  "aintegral"
+  {:description "Compute integral of input audio.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "ainterleave"
+  {:description "Temporally interleave audio inputs.",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :audio}]},
+  "alatency"
+  {:description "Report audio filtering latency.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "alimiter"
+  {:description "Audio lookahead limiter.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "main", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "allpass"
+  {:description "Apply a two-pole all-pass filter.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "allrgb"
+  {:description "Generate all RGB colors.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "allyuv"
+  {:description "Generate all yuv colors.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "aloop"
+  {:description "Loop audio samples.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "alphaextract"
+  {:description
+   "Extract an alpha channel as a grayscale image component.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "alphamerge"
+  {:description
+   "Copy the luma value of the second input into the alpha channel of the first input.",
+   :flags #{:support-timeline-internal},
+   :inputs
+   [{:name "main", :media :video} {:name "alpha", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "amerge"
+  {:description
+   "Merge two or more audio streams into a single multi-channel stream.",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :audio}]},
+  "ametadata"
+  {:description "Manipulate audio frame metadata.",
+   :flags #{:metadata-only :support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "amix"
+  {:description "Audio mixing.",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :audio}]},
+  "amovie"
+  {:description "Read audio from a movie source.",
+   :flags #{:dynamic-outputs},
+   :inputs [],
+   :outputs []},
+  "amplify"
+  {:description "Amplify changes between successive video frames.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "amultiply"
+  {:description "Multiply two audio streams.",
+   :flags #{},
+   :inputs
+   [{:name "multiply0", :media :audio}
+    {:name "multiply1", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "anequalizer"
+  {:description
+   "Apply high-order audio parametric multi band equalizer.",
+   :flags
+   #{:dynamic-outputs :slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs []},
+  "anlmdn"
+  {:description
+   "Reduce broadband noise from stream using Non-Local Means.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "anlmf"
+  {:description
+   "Apply Normalized Least-Mean-Fourth algorithm to first audio stream.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "input", :media :audio} {:name "desired", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "anlms"
+  {:description
+   "Apply Normalized Least-Mean-Squares algorithm to first audio stream.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "input", :media :audio} {:name "desired", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "anoisesrc"
+  {:description "Generate a noise audio signal.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :audio}]},
+  "anull"
+  {:description "Pass the source unchanged to the output.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "anullsink"
+  {:description "Do absolutely nothing with the input audio.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs []},
+  "anullsrc"
+  {:description "Null audio source, return empty audio frames.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :audio}]},
+  "apad"
+  {:description "Pad audio with silence.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "aperms"
+  {:description "Set permissions for the output audio frame.",
+   :flags #{:metadata-only :support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "aphasemeter"
+  {:description "Convert input audio to phase meter video output.",
+   :flags #{:dynamic-outputs},
+   :inputs [{:name "default", :media :audio}],
+   :outputs []},
+  "aphaser"
+  {:description "Add a phasing effect to the audio.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "aphaseshift"
+  {:description "Apply phase shifting to input audio.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "apsnr"
+  {:description "Measure Audio Peak Signal-to-Noise Ratio.",
+   :flags #{:metadata-only :slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "input0", :media :audio} {:name "input1", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "apsyclip"
+  {:description "Audio Psychoacoustic Clipper.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "apulsator"
+  {:description "Audio pulsator.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "arealtime"
+  {:description "Slow down filtering to match realtime.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "aresample"
+  {:description "Resample audio data.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "areverse"
+  {:description "Reverse an audio clip.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "arls"
+  {:description
+   "Apply Recursive Least Squares algorithm to first audio stream.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "input", :media :audio} {:name "desired", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "arnndn"
+  {:description
+   "Reduce noise from speech using Recurrent Neural Networks.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "asdr"
+  {:description "Measure Audio Signal-to-Distortion Ratio.",
+   :flags #{:metadata-only :slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "input0", :media :audio} {:name "input1", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "asegment"
+  {:description "Segment audio stream.",
+   :flags #{:dynamic-outputs :metadata-only},
+   :inputs [{:name "default", :media :audio}],
+   :outputs []},
+  "aselect"
+  {:description "Select audio frames to pass in output.",
+   :flags #{:dynamic-outputs},
+   :inputs [{:name "default", :media :audio}],
+   :outputs []},
+  "asendcmd"
+  {:description "Send commands to filters.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "asetnsamples"
+  {:description
+   "Set the number of samples for each output audio frames.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "asetpts"
+  {:description "Set PTS for the output audio frame.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "asetrate"
+  {:description "Change the sample rate without altering the data.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "asettb"
+  {:description "Set timebase for the audio output link.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "ashowinfo"
+  {:description "Show textual information for each audio frame.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "asidedata"
+  {:description "Manipulate audio frame side data.",
+   :flags #{:metadata-only :support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "asisdr"
+  {:description
+   "Measure Audio Scale-Invariant Signal-to-Distortion Ratio.",
+   :flags #{:metadata-only :slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "input0", :media :audio} {:name "input1", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "asoftclip"
+  {:description "Audio Soft Clipper.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "aspectralstats"
+  {:description "Show frequency domain statistics about audio frames.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "asplit"
+  {:description "Pass on the audio input to N audio outputs.",
+   :flags #{:dynamic-outputs :metadata-only},
+   :inputs [{:name "default", :media :audio}],
+   :outputs []},
+  "ass"
+  {:description
+   "Render ASS subtitles onto input video using the libass library.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "astats"
+  {:description "Show time domain statistics about audio frames.",
+   :flags #{:metadata-only :slice-threads},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "astreamselect"
+  {:description "Select audio streams",
+   :flags #{:dynamic-inputs :dynamic-outputs},
+   :inputs [],
+   :outputs []},
+  "asubboost"
+  {:description "Boost subwoofer frequencies.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "asubcut"
+  {:description "Cut subwoofer frequencies.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "asupercut"
+  {:description "Cut super frequencies.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "asuperpass"
+  {:description "Apply high order Butterworth band-pass filter.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "asuperstop"
+  {:description "Apply high order Butterworth band-stop filter.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "atadenoise"
+  {:description "Apply an Adaptive Temporal Averaging Denoiser.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "atempo"
+  {:description "Adjust audio tempo.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "atilt"
+  {:description "Apply spectral tilt to audio.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "atrim"
+  {:description
+   "Pick one continuous section from the input, drop the rest.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "avectorscope"
+  {:description "Convert input audio to vectorscope video output.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :video}]},
+  "avgblur"
+  {:description "Apply Average Blur filter.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "avgblur_opencl"
+  {:description "Apply average blur filter",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "avgblur_vulkan"
+  {:description "Apply avgblur mask to input video",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "avsynctest"
+  {:description "Generate an Audio Video Sync Test.",
+   :flags #{},
+   :inputs [],
+   :outputs
+   [{:name "audio", :media :audio} {:name "video", :media :video}]},
+  "axcorrelate"
+  {:description "Cross-correlate two audio streams.",
+   :flags #{},
+   :inputs
+   [{:name "axcorrelate0", :media :audio}
+    {:name "axcorrelate1", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "azmq"
+  {:description
+   "Receive commands through ZMQ and broker them to filters.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "backgroundkey"
+  {:description "Turns a static background into transparency.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "bandpass"
+  {:description "Apply a two-pole Butterworth band-pass filter.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "bandreject"
+  {:description "Apply a two-pole Butterworth band-reject filter.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "bass"
+  {:description "Boost or cut lower frequencies.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "bbox"
+  {:description "Compute bounding box for each frame.",
+   :flags #{:metadata-only :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "bench"
+  {:description "Benchmark part of a filtergraph.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "bilateral"
+  {:description "Apply Bilateral filter.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "bilateral_cuda"
+  {:description "GPU accelerated bilateral filter",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "biquad"
+  {:description
+   "Apply a biquad IIR filter with the given coefficients.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "bitplanenoise"
+  {:description "Measure bit plane noise.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "blackdetect"
+  {:description "Detect video intervals that are (almost) black.",
+   :flags #{:metadata-only :slice-threads},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "blackdetect_vulkan"
+  {:description "Detect video intervals that are (almost) black.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "blackframe"
+  {:description "Detect frames that are (almost) black.",
+   :flags #{:metadata-only :slice-threads},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "blend"
+  {:description "Blend two video frames into each other.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "top", :media :video} {:name "bottom", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "blend_vulkan"
+  {:description "Blend two video frames in Vulkan",
+   :flags #{},
+   :inputs
+   [{:name "top", :media :video} {:name "bottom", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "blockdetect"
+  {:description "Blockdetect filter.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "blurdetect"
+  {:description "Blurdetect filter.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "bm3d"
+  {:description "Block-Matching 3D denoiser.",
+   :flags #{:dynamic-inputs :slice-threads :support-timeline-internal},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "boxblur"
+  {:description "Blur the input.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "boxblur_opencl"
+  {:description "Apply boxblur filter to input video",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "bs2b"
+  {:description "Bauer stereo-to-binaural filter.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "buffer"
+  {:description
+   "Buffer video frames, and make them accessible to the filterchain.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "buffersink"
+  {:description
+   "Buffer video frames, and make them available to the end of the filter graph.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs []},
+  "bwdif"
+  {:description "Deinterlace the input image.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "bwdif_cuda"
+  {:description "Deinterlace CUDA frames",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "bwdif_vulkan"
+  {:description "Deinterlace Vulkan frames via bwdif",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "cas"
+  {:description "Contrast Adaptive Sharpen.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "ccrepack"
+  {:description "Repack CEA-708 closed caption metadata",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "cellauto"
+  {:description
+   "Create pattern generated by an elementary cellular automaton.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "channelmap"
+  {:description "Remap audio channels.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "channelsplit"
+  {:description "Split audio into per-channel streams.",
+   :flags #{:dynamic-outputs},
+   :inputs [{:name "default", :media :audio}],
+   :outputs []},
+  "chorus"
+  {:description "Add a chorus effect to the audio.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "chromaber_vulkan"
+  {:description "Offset chroma of input video (chromatic aberration)",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "chromahold"
+  {:description "Turns a certain color range into gray.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "chromakey"
+  {:description
+   "Turns a certain color into transparency. Operates on YUV colors.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "chromakey_cuda"
+  {:description "GPU accelerated chromakey filter",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "chromanr"
+  {:description "Reduce chrominance noise.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "chromashift"
+  {:description "Shift chroma.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "ciescope"
+  {:description "Video CIE scope.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "codecview"
+  {:description "Visualize information about some codecs.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "color"
+  {:description "Provide an uniformly colored input.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "color_vulkan"
+  {:description "Generate a constant color (Vulkan)",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "colorbalance"
+  {:description "Adjust the color balance.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "colorchannelmixer"
+  {:description "Adjust colors by mixing color channels.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "colorchart"
+  {:description "Generate color checker chart.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "colorcontrast"
+  {:description "Adjust color contrast between RGB components.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "colorcorrect"
+  {:description
+   "Adjust color white balance selectively for blacks and whites.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "colordetect"
+  {:description "Detect video color properties.",
+   :flags #{:metadata-only :slice-threads},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "colorhold"
+  {:description
+   "Turns a certain color range into gray. Operates on RGB colors.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "colorize"
+  {:description "Overlay a solid color on the video stream.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "colorkey"
+  {:description
+   "Turns a certain color into transparency. Operates on RGB colors.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "colorkey_opencl"
+  {:description
+   "Turns a certain color into transparency. Operates on RGB colors.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "colorlevels"
+  {:description "Adjust the color levels.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "colormap"
+  {:description "Apply custom Color Maps to video stream.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "default", :media :video}
+    {:name "source", :media :video}
+    {:name "target", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "colormatrix"
+  {:description "Convert color matrix.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "colorspace"
+  {:description "Convert between colorspaces.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "colorspace_cuda"
+  {:description "CUDA accelerated video color converter",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "colorspectrum"
+  {:description "Generate colors spectrum.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "colortemperature"
+  {:description "Adjust color temperature of video.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "compand"
+  {:description "Compress or expand audio dynamic range.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "compensationdelay"
+  {:description "Audio Compensation Delay Line.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "concat"
+  {:description "Concatenate audio and video streams.",
+   :flags #{:dynamic-inputs :dynamic-outputs},
+   :inputs [],
+   :outputs []},
+  "convolution"
+  {:description "Apply convolution filter.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "convolution_opencl"
+  {:description "Apply convolution mask to input video",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "convolve"
+  {:description
+   "Convolve first video stream with second video stream.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "main", :media :video} {:name "impulse", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "copy"
+  {:description "Copy the input video unchanged to the output.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "corr"
+  {:description "Calculate the correlation between two video streams.",
+   :flags #{:metadata-only :slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "main", :media :video} {:name "reference", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "cover_rect"
+  {:description "Find and cover a user specified object.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "crop"
+  {:description "Crop the input video.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "cropdetect"
+  {:description "Auto-detect crop size.",
+   :flags #{:metadata-only :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "crossfeed"
+  {:description "Apply headphone crossfeed filter.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "crystalizer"
+  {:description "Simple audio noise sharpening filter.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "cue"
+  {:description "Delay filtering to match a cue.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "curves"
+  {:description "Adjust components curves.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "datascope"
+  {:description "Video data analysis.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "dblur"
+  {:description "Apply Directional Blur filter.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "dcshift"
+  {:description "Apply a DC shift to the audio.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "dctdnoiz"
+  {:description "Denoise frames using 2D DCT.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "deband"
+  {:description "Debands video.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "deblock"
+  {:description "Deblock video.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "decimate"
+  {:description "Decimate frames (post field matching filter).",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "deconvolve"
+  {:description
+   "Deconvolve first video stream with second video stream.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "main", :media :video} {:name "impulse", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "dedot"
+  {:description "Reduce cross-luminance and cross-color.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "deesser"
+  {:description "Apply de-essing to the audio.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "deflate"
+  {:description "Apply deflate effect.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "deflicker"
+  {:description "Remove temporal frame luminance variations.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "deinterlace_qsv"
+  {:description "Quick Sync Video \"deinterlacing\"",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "deinterlace_vaapi"
+  {:description "Deinterlacing of VAAPI surfaces",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "dejudder"
+  {:description "Remove judder produced by pullup.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "delogo"
+  {:description "Remove logo from input video.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "denoise_vaapi"
+  {:description "VAAPI VPP for de-noise",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "deshake"
+  {:description "Stabilize shaky video.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "deshake_opencl"
+  {:description "Feature-point based video stabilization filter",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "despill"
+  {:description "Despill video.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "detelecine"
+  {:description "Apply an inverse telecine pattern.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "dialoguenhance"
+  {:description "Audio Dialogue Enhancement.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "dilation"
+  {:description "Apply dilation effect.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "dilation_opencl"
+  {:description "Apply dilation effect",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "displace"
+  {:description "Displace pixels.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "source", :media :video}
+    {:name "xmap", :media :video}
+    {:name "ymap", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "doubleweave"
+  {:description
+   "Weave input video fields into double number of frames.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "drawbox"
+  {:description "Draw a colored box on the input video.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "drawbox_vaapi"
+  {:description "Draw a colored box on the input video.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "drawgraph"
+  {:description "Draw a graph using input video metadata.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "drawgrid"
+  {:description "Draw a colored grid on the input video.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "drawtext"
+  {:description
+   "Draw text on top of video frames using libfreetype library.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "drmeter"
+  {:description "Measure audio dynamic range.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "dynaudnorm"
+  {:description "Dynamic Audio Normalizer.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "earwax"
+  {:description "Widen the stereo image.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "ebur128"
+  {:description "EBU R128 scanner.",
+   :flags #{:dynamic-outputs},
+   :inputs [{:name "default", :media :audio}],
+   :outputs []},
+  "edgedetect"
+  {:description "Detect and draw edge.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "elbg"
+  {:description "Apply posterize effect, using the ELBG algorithm.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "entropy"
+  {:description "Measure video frames entropy.",
+   :flags #{:metadata-only :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "epx"
+  {:description "Scale the input using EPX algorithm.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "eq"
+  {:description "Adjust brightness, contrast, gamma, and saturation.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "equalizer"
+  {:description "Apply two-pole peaking equalization (EQ) filter.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "erosion"
+  {:description "Apply erosion effect.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "erosion_opencl"
+  {:description "Apply erosion effect",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "estdif"
+  {:description "Apply Edge Slope Tracing deinterlace.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "exposure"
+  {:description "Adjust exposure of the video stream.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "extractplanes"
+  {:description "Extract planes as grayscale frames.",
+   :flags #{:dynamic-outputs},
+   :inputs [{:name "default", :media :video}],
+   :outputs []},
+  "extrastereo"
+  {:description "Increase difference between stereo audio channels.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "fade"
+  {:description "Fade in/out input video.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "feedback"
+  {:description "Apply feedback video filter.",
+   :flags #{:support-timeline-internal},
+   :inputs
+   [{:name "default", :media :video} {:name "feedin", :media :video}],
+   :outputs
+   [{:name "default", :media :video}
+    {:name "feedout", :media :video}]},
+  "fftdnoiz"
+  {:description "Denoise frames using 3D FFT.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "fftfilt"
+  {:description
+   "Apply arbitrary expressions to pixels in frequency domain.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "field"
+  {:description "Extract a field from the input video.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "fieldhint"
+  {:description "Field matching using hints.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "fieldmatch"
+  {:description "Field matching for inverse telecine.",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "fieldorder"
+  {:description "Set the field order.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "fillborders"
+  {:description "Fill borders of the input video.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "find_rect"
+  {:description "Find a user specified object.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "firequalizer"
+  {:description "Finite Impulse Response Equalizer.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "flanger"
+  {:description "Apply a flanging effect to the audio.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "flip_vulkan"
+  {:description "Flip both horizontally and vertically",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "floodfill"
+  {:description "Fill area with same color with another color.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "format"
+  {:description
+   "Convert the input video to one of the specified pixel formats.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "fps"
+  {:description "Force constant framerate.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "framepack"
+  {:description "Generate a frame packed stereoscopic video.",
+   :flags #{},
+   :inputs
+   [{:name "left", :media :video} {:name "right", :media :video}],
+   :outputs [{:name "packed", :media :video}]},
+  "framerate"
+  {:description
+   "Upsamples or downsamples progressive source between specified frame rates.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "framestep"
+  {:description "Select one frame every N frames.",
+   :flags #{:metadata-only :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "freezedetect"
+  {:description "Detects frozen video input.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "freezeframes"
+  {:description "Freeze video frames.",
+   :flags #{},
+   :inputs
+   [{:name "source", :media :video} {:name "replace", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "frei0r"
+  {:description "Apply a frei0r effect.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "frei0r_src"
+  {:description "Generate a frei0r source.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "fruc_vulkan"
+  {:description
+   "Frame rate up-conversion using the Vulkan NV optical flow extension",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "fspp"
+  {:description "Apply Fast Simple Post-processing filter.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "fsync"
+  {:description "Synchronize video frames from external source.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "gainmap"
+  {:description "Generate a gain map from a base/alternate pair.",
+   :flags #{:slice-threads},
+   :inputs
+   [{:name "base", :media :video} {:name "alternate", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "gblur"
+  {:description "Apply Gaussian Blur filter.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "gblur_vulkan"
+  {:description "Gaussian Blur in Vulkan",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "geq"
+  {:description "Apply generic equation to each pixel.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "gradfun"
+  {:description "Debands video quickly using gradients.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "gradients"
+  {:description "Draw a gradients.",
+   :flags #{:slice-threads},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "graphmonitor"
+  {:description "Show various filtergraph stats.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "grayworld"
+  {:description "Adjust white balance using LAB gray world algorithm",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "greyedge"
+  {:description
+   "Estimates scene illumination by grey edge assumption.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "guided"
+  {:description "Apply Guided filter.",
+   :flags #{:dynamic-inputs :slice-threads :support-timeline-internal},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "haas"
+  {:description "Apply Haas Stereo Enhancer.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "haldclut"
+  {:description "Adjust colors using a Hald CLUT.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "main", :media :video} {:name "clut", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "haldclutsrc"
+  {:description "Provide an identity Hald CLUT.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "hdcd"
+  {:description
+   "Apply High Definition Compatible Digital (HDCD) decoding.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "headphone"
+  {:description
+   "Apply headphone binaural spatialization with HRTFs in additional streams.",
+   :flags #{:dynamic-inputs :slice-threads},
+   :inputs [],
+   :outputs [{:name "default", :media :audio}]},
+  "hflip"
+  {:description "Horizontally flip the input video.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "hflip_vulkan"
+  {:description "Horizontally flip the input video in Vulkan",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "highpass"
+  {:description "Apply a high-pass filter with 3dB point frequency.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "highshelf"
+  {:description "Apply a high shelf filter.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "hilbert"
+  {:description "Generate a Hilbert transform FIR coefficients.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :audio}]},
+  "histeq"
+  {:description "Apply global color histogram equalization.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "histogram"
+  {:description "Compute and draw a histogram.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "hqdn3d"
+  {:description "Apply a High Quality 3D Denoiser.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "hqx"
+  {:description
+   "Scale the input by 2, 3 or 4 using the hq*x magnification algorithm.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "hstack"
+  {:description "Stack video inputs horizontally.",
+   :flags #{:dynamic-inputs :slice-threads},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "hstack_qsv"
+  {:description "\"Quick Sync Video\" hstack",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "hstack_vaapi"
+  {:description "\"VA-API\" hstack",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "hsvhold"
+  {:description "Turns a certain HSV range into gray.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "hsvkey"
+  {:description
+   "Turns a certain HSV range into transparency. Operates on YUV colors.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "hue"
+  {:description "Adjust the hue and saturation of the input video.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "huesaturation"
+  {:description "Apply hue-saturation-intensity adjustments.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "hwdownload"
+  {:description "Download a hardware frame to a normal frame",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "hwmap"
+  {:description "Map hardware frames",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "hwupload"
+  {:description "Upload a normal frame to a hardware frame",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "hwupload_cuda"
+  {:description "Upload a system memory frame to a CUDA device.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "hysteresis"
+  {:description
+   "Grow first stream into second stream by connecting components.",
+   :flags #{:support-timeline-internal},
+   :inputs
+   [{:name "base", :media :video} {:name "alt", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "iccdetect"
+  {:description "Detect and parse ICC profiles.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "iccgen"
+  {:description "Generate and attach ICC profiles.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "identity"
+  {:description "Calculate the Identity between two video streams.",
+   :flags #{:metadata-only :slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "main", :media :video} {:name "reference", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "idet"
+  {:description "Interlace detect Filter.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "il"
+  {:description "Deinterleave or interleave fields.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "inflate"
+  {:description "Apply inflate effect.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "interlace"
+  {:description "Convert progressive video into interlaced.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "interlace_vulkan"
+  {:description "Convert progressive video into interlaced.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "interleave"
+  {:description "Temporally interleave video inputs.",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "join"
+  {:description
+   "Join multiple audio streams into multi-channel output.",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :audio}]},
+  "kerndeint"
+  {:description "Apply kernel deinterlacing to the input.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "kirsch"
+  {:description "Apply kirsch operator.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "ladspa"
+  {:description "Apply LADSPA effect.",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :audio}]},
+  "lagfun"
+  {:description "Slowly update darker pixels.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "latency"
+  {:description "Report video filtering latency.",
+   :flags #{:metadata-only :support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "latticepal"
+  {:description
+   "Convert RGB to PAL8 using a per-frame FCC lattice palette.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "lenscorrection"
+  {:description "Rectify the image by correcting for lens distortion.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "libplacebo"
+  {:description "Apply various GPU filters from libplacebo",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "libvmaf"
+  {:description "Calculate the VMAF between two video streams.",
+   :flags #{},
+   :inputs
+   [{:name "main", :media :video} {:name "reference", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "life"
+  {:description "Create life.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "limitdiff"
+  {:description "Apply filtering with limiting difference.",
+   :flags #{:dynamic-inputs :slice-threads :support-timeline-internal},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "limiter"
+  {:description "Limit pixels components to the specified range.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "loop"
+  {:description "Loop video frames.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "loudnorm"
+  {:description "EBU R128 loudness normalization",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "lowpass"
+  {:description "Apply a low-pass filter with 3dB point frequency.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "lowshelf"
+  {:description "Apply a low shelf filter.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "lumakey"
+  {:description "Turns a certain luma into transparency.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "lut"
+  {:description
+   "Compute and apply a lookup table to the RGB/YUV input video.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "lut1d"
+  {:description "Adjust colors using a 1D LUT.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "lut2"
+  {:description
+   "Compute and apply a lookup table from two video inputs.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "srcx", :media :video} {:name "srcy", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "lut3d"
+  {:description "Adjust colors using a 3D LUT.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "lutrgb"
+  {:description
+   "Compute and apply a lookup table to the RGB input video.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "lutyuv"
+  {:description
+   "Compute and apply a lookup table to the YUV input video.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "mandelbrot"
+  {:description "Render a Mandelbrot fractal.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "maskedclamp"
+  {:description
+   "Clamp first stream with second stream and third stream.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "base", :media :video}
+    {:name "dark", :media :video}
+    {:name "bright", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "maskedmax"
+  {:description
+   "Apply filtering with maximum difference of two streams.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "source", :media :video}
+    {:name "filter1", :media :video}
+    {:name "filter2", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "maskedmerge"
+  {:description
+   "Merge first stream with second stream using third stream as mask.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "base", :media :video}
+    {:name "overlay", :media :video}
+    {:name "mask", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "maskedmin"
+  {:description
+   "Apply filtering with minimum difference of two streams.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "source", :media :video}
+    {:name "filter1", :media :video}
+    {:name "filter2", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "maskedthreshold"
+  {:description
+   "Pick pixels comparing absolute difference of two streams with threshold.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "source", :media :video}
+    {:name "reference", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "maskfun"
+  {:description "Create Mask.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "mcdeint"
+  {:description "Apply motion compensating deinterlacing.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "mcompand"
+  {:description "Multiband Compress or expand audio dynamic range.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "median"
+  {:description "Apply Median filter.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "mergeplanes"
+  {:description "Merge planes.",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "mestimate"
+  {:description "Generate motion vectors.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "metadata"
+  {:description "Manipulate video frame metadata.",
+   :flags #{:metadata-only :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "midequalizer"
+  {:description "Apply Midway Equalization.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "in0", :media :video} {:name "in1", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "minterpolate"
+  {:description "Frame rate conversion using Motion Interpolation.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "mix"
+  {:description "Mix video inputs.",
+   :flags #{:dynamic-inputs :slice-threads :support-timeline-internal},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "monochrome"
+  {:description "Convert video to gray using custom color filter.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "morpho"
+  {:description "Apply Morphological filter.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "default", :media :video}
+    {:name "structure", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "movie"
+  {:description "Read from a movie source.",
+   :flags #{:dynamic-outputs},
+   :inputs [],
+   :outputs []},
+  "mpdecimate"
+  {:description "Remove near-duplicate frames.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "mptestsrc"
+  {:description "Generate various test pattern.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "msad"
+  {:description "Calculate the MSAD between two video streams.",
+   :flags #{:metadata-only :slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "main", :media :video} {:name "reference", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "multiply"
+  {:description
+   "Multiply first video stream with second video stream.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "source", :media :video} {:name "factor", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "negate"
+  {:description "Negate input video.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "nlmeans"
+  {:description "Non-local means denoiser.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "nlmeans_opencl"
+  {:description "Non-local means denoiser through OpenCL",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "nlmeans_vulkan"
+  {:description "Non-local means denoiser (Vulkan)",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "nnedi"
+  {:description
+   "Apply neural network edge directed interpolation intra-only deinterlacer.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "noformat"
+  {:description
+   "Force libavfilter not to use any of the specified pixel formats for the input to the next filter.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "noise"
+  {:description "Add noise.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "normalize"
+  {:description "Normalize RGB video.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "null"
+  {:description "Pass the source unchanged to the output.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "nullsink"
+  {:description "Do absolutely nothing with the input video.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs []},
+  "nullsrc"
+  {:description "Null video source, return unprocessed video frames.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "openclsrc"
+  {:description "Generate video using an OpenCL program",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "oscilloscope"
+  {:description "2D Video Oscilloscope.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "overlay"
+  {:description "Overlay a video source on top of the input.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "main", :media :video} {:name "overlay", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "overlay_cuda"
+  {:description "Overlay one video on top of another using CUDA",
+   :flags #{:support-timeline-internal},
+   :inputs
+   [{:name "main", :media :video} {:name "overlay", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "overlay_opencl"
+  {:description "Overlay one video on top of another",
+   :flags #{},
+   :inputs
+   [{:name "main", :media :video} {:name "overlay", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "overlay_qsv"
+  {:description "Quick Sync Video overlay.",
+   :flags #{},
+   :inputs
+   [{:name "main", :media :video} {:name "overlay", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "overlay_vaapi"
+  {:description "Overlay one video on top of another",
+   :flags #{},
+   :inputs
+   [{:name "main", :media :video} {:name "overlay", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "overlay_vulkan"
+  {:description "Overlay a source on top of another",
+   :flags #{},
+   :inputs
+   [{:name "main", :media :video} {:name "overlay", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "owdenoise"
+  {:description "Denoise using wavelets.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "pad"
+  {:description "Pad the input video.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "pad_cuda"
+  {:description "CUDA-based GPU padding filter",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "pad_opencl"
+  {:description "Pad the input video.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "pad_vaapi"
+  {:description "Pad the input video.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "pal100bars"
+  {:description "Generate PAL 100% color bars.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "pal75bars"
+  {:description "Generate PAL 75% color bars.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "palettegen"
+  {:description "Find the optimal palette for a given stream.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "paletteuse"
+  {:description "Use a palette to downsample an input video stream.",
+   :flags #{},
+   :inputs
+   [{:name "default", :media :video} {:name "palette", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "pan"
+  {:description "Remix channels with coefficients (panning).",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "perlin"
+  {:description "Generate Perlin noise",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "perms"
+  {:description "Set permissions for the output video frame.",
+   :flags #{:metadata-only :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "perspective"
+  {:description "Correct the perspective of video.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "phase"
+  {:description "Phase shift fields.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "photosensitivity"
+  {:description
+   "Filter out photosensitive epilepsy seizure-inducing flashes.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "pixdesctest"
+  {:description "Test pixel format definitions.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "pixelize"
+  {:description "Pixelize video.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "pixscope"
+  {:description "Pixel data analysis.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "pp7"
+  {:description "Apply Postprocessing 7 filter.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "premultiply"
+  {:description
+   "PreMultiply first stream with first plane of second stream.",
+   :flags #{:dynamic-inputs :slice-threads :support-timeline-internal},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "premultiply_dynamic"
+  {:description
+   "Premultiply or unpremultiply an image in-place, as needed.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "prewitt"
+  {:description "Apply prewitt operator.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "prewitt_opencl"
+  {:description "Apply prewitt operator",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "procamp_vaapi"
+  {:description
+   "ProcAmp (color balance) adjustments for hue, saturation, brightness, contrast",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "program_opencl"
+  {:description "Filter video using an OpenCL program",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "pseudocolor"
+  {:description "Make pseudocolored video frames.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "psnr"
+  {:description "Calculate the PSNR between two video streams.",
+   :flags #{:metadata-only :slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "main", :media :video} {:name "reference", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "pullup"
+  {:description "Pullup from field sequence to frames.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "qp"
+  {:description "Change video quantization parameters.",
+   :flags #{:metadata-only :support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "random"
+  {:description "Return random frames.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "readeia608"
+  {:description
+   "Read EIA-608 Closed Caption codes from input video and write them to frame metadata.",
+   :flags #{:metadata-only :slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "readvitc"
+  {:description
+   "Read vertical interval timecode and write it to frame metadata.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "realtime"
+  {:description "Slow down filtering to match realtime.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "remap"
+  {:description "Remap pixels.",
+   :flags #{:slice-threads},
+   :inputs
+   [{:name "source", :media :video}
+    {:name "xmap", :media :video}
+    {:name "ymap", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "remap_opencl"
+  {:description "Remap pixels using OpenCL.",
+   :flags #{},
+   :inputs
+   [{:name "source", :media :video}
+    {:name "xmap", :media :video}
+    {:name "ymap", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "removegrain"
+  {:description "Remove grain.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "removelogo"
+  {:description "Remove a TV logo based on a mask image.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "repeatfields"
+  {:description "Hard repeat fields based on MPEG repeat field flag.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "replaygain"
+  {:description "ReplayGain scanner.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "reverse"
+  {:description "Reverse a clip.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "rgbashift"
+  {:description "Shift RGBA.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "rgbtestsrc"
+  {:description "Generate RGB test pattern.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "roberts"
+  {:description "Apply roberts cross operator.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "roberts_opencl"
+  {:description "Apply roberts operator",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "rotate"
+  {:description "Rotate the input image.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "rubberband"
+  {:description "Apply time-stretching and pitch-shifting.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "sab"
+  {:description "Apply shape adaptive blur.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "scale"
+  {:description
+   "Scale the input video size and/or convert the image format.",
+   :flags #{:dynamic-inputs},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "scale2ref"
+  {:description
+   "Scale the input video size and/or convert the image format to the given reference.",
+   :flags #{},
+   :inputs
+   [{:name "default", :media :video} {:name "ref", :media :video}],
+   :outputs
+   [{:name "default", :media :video} {:name "ref", :media :video}]},
+  "scale_cuda"
+  {:description "GPU accelerated video resizer",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "scale_qsv"
+  {:description "Quick Sync Video \"scaling and format conversion\"",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "scale_vaapi"
+  {:description "Scale to/from VAAPI surfaces.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "scale_vulkan"
+  {:description "Scale Vulkan frames",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "scdet"
+  {:description "Detect video scene change",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "scdet_vulkan"
+  {:description "Detect video scene change",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "scharr"
+  {:description "Apply scharr operator.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "scroll"
+  {:description "Scroll input video.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "segment"
+  {:description "Segment video stream.",
+   :flags #{:dynamic-outputs :metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs []},
+  "select"
+  {:description "Select video frames to pass in output.",
+   :flags #{:dynamic-outputs :metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs []},
+  "selectivecolor"
+  {:description "Apply CMYK adjustments to specific color ranges.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "sendcmd"
+  {:description "Send commands to filters.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "separatefields"
+  {:description "Split input video frames into fields.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "setdar"
+  {:description "Set the frame display aspect ratio.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "setfield"
+  {:description "Force field for the output video frame.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "setparams"
+  {:description
+   "Force field, or color property for the output video frame.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "setpts"
+  {:description "Set PTS for the output video frame.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "setrange"
+  {:description "Force color range for the output video frame.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "setsar"
+  {:description "Set the pixel sample aspect ratio.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "settb"
+  {:description "Set timebase for the video output link.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "sharpness_vaapi"
+  {:description "VAAPI VPP for sharpness",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "shear"
+  {:description "Shear transform the input image.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "showcqt"
+  {:description
+   "Convert input audio to a CQT (Constant/Clamped Q Transform) spectrum video output.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :video}]},
+  "showcwt"
+  {:description
+   "Convert input audio to a CWT (Continuous Wavelet Transform) spectrum video output.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :video}]},
+  "showfreqs"
+  {:description "Convert input audio to a frequencies video output.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :video}]},
+  "showinfo"
+  {:description "Show textual information for each video frame.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "showpalette"
+  {:description "Display frame palette.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "showspatial"
+  {:description "Convert input audio to a spatial video output.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :video}]},
+  "showspectrum"
+  {:description "Convert input audio to a spectrum video output.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :video}]},
+  "showspectrumpic"
+  {:description
+   "Convert input audio to a spectrum video output single picture.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :video}]},
+  "showvolume"
+  {:description "Convert input audio volume to video output.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :video}]},
+  "showwaves"
+  {:description "Convert input audio to a video output.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :video}]},
+  "showwavespic"
+  {:description
+   "Convert input audio to a video output single picture.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :video}]},
+  "shuffleframes"
+  {:description "Shuffle video frames.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "shufflepixels"
+  {:description "Shuffle video pixels.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "shuffleplanes"
+  {:description "Shuffle video planes.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "sidechaincompress"
+  {:description "Sidechain compressor.",
+   :flags #{},
+   :inputs
+   [{:name "main", :media :audio} {:name "sidechain", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "sidechaingate"
+  {:description "Audio sidechain gate.",
+   :flags #{:support-timeline-internal},
+   :inputs
+   [{:name "main", :media :audio} {:name "sidechain", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "sidedata"
+  {:description "Manipulate video frame side data.",
+   :flags #{:metadata-only :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "sierpinski"
+  {:description "Render a Sierpinski fractal.",
+   :flags #{:slice-threads},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "signalstats"
+  {:description "Generate statistics from video analysis.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "signature"
+  {:description "Calculate the MPEG-7 video signature",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "silencedetect"
+  {:description "Detect silence.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "silenceremove"
+  {:description "Remove silence.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "sinc"
+  {:description
+   "Generate a sinc kaiser-windowed low-pass, high-pass, band-pass, or band-reject FIR coefficients.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :audio}]},
+  "sine"
+  {:description "Generate sine wave audio signal.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :audio}]},
+  "siti"
+  {:description
+   "Calculate spatial information (SI) and temporal information (TI).",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "smartblur"
+  {:description "Blur the input video without impacting the outlines.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "smptebars"
+  {:description "Generate SMPTE color bars.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "smptehdbars"
+  {:description "Generate SMPTE HD color bars.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "sobel"
+  {:description "Apply sobel operator.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "sobel_opencl"
+  {:description "Apply sobel operator",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "spectrumsynth"
+  {:description "Convert input spectrum videos to audio output.",
+   :flags #{},
+   :inputs
+   [{:name "magnitude", :media :video} {:name "phase", :media :video}],
+   :outputs [{:name "default", :media :audio}]},
+  "speechnorm"
+  {:description "Speech Normalizer.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "split"
+  {:description "Pass on the input to N video outputs.",
+   :flags #{:dynamic-outputs :metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs []},
+  "spp"
+  {:description "Apply a simple post processing filter.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "sr_amf"
+  {:description "AMF HQ video upscaling",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "ssim"
+  {:description "Calculate the SSIM between two video streams.",
+   :flags #{:metadata-only :slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "main", :media :video} {:name "reference", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "ssim360"
+  {:description "Calculate the SSIM between two 360 video streams.",
+   :flags #{},
+   :inputs
+   [{:name "main", :media :video} {:name "reference", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "stereo3d"
+  {:description "Convert video stereoscopic 3D view.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "stereotools"
+  {:description "Apply various stereo tools.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "stereowiden"
+  {:description "Apply stereo widening effect.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "streamselect"
+  {:description "Select video streams",
+   :flags #{:dynamic-inputs :dynamic-outputs},
+   :inputs [],
+   :outputs []},
+  "subtitles"
+  {:description
+   "Render text subtitles onto input video using the libass library.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "super2xsai"
+  {:description
+   "Scale the input by 2x using the Super2xSaI pixel art algorithm.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "superequalizer"
+  {:description "Apply 18 band equalization filter.",
+   :flags #{},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "surround"
+  {:description "Apply audio surround upmix filter.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "swaprect"
+  {:description "Swap 2 rectangular objects in video.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "swapuv"
+  {:description "Swap U and V components.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "tblend"
+  {:description "Blend successive frames.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "telecine"
+  {:description "Apply a telecine pattern.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "testsrc"
+  {:description "Generate test pattern.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "testsrc2"
+  {:description "Generate another test pattern.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "thistogram"
+  {:description "Compute and draw a temporal histogram.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "threshold"
+  {:description
+   "Threshold first video stream using other video streams.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "default", :media :video}
+    {:name "threshold", :media :video}
+    {:name "min", :media :video}
+    {:name "max", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "thumbnail"
+  {:description
+   "Select the most representative frame in a given sequence of consecutive frames.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "thumbnail_cuda"
+  {:description
+   "Select the most representative frame in a given sequence of consecutive frames using CUDA.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "tile"
+  {:description "Tile several successive frames together.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "tiltandshift"
+  {:description "Generate a tilt-and-shift'd video.",
+   :flags #{},
+   :inputs [{:name "in", :media :video}],
+   :outputs [{:name "out", :media :video}]},
+  "tiltshelf"
+  {:description "Apply a tilt shelf filter.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "tinterlace"
+  {:description "Perform temporal field interlacing.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "tlut2"
+  {:description
+   "Compute and apply a lookup table from two successive frames.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "tmedian"
+  {:description "Pick median pixels from successive frames.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "tmidequalizer"
+  {:description "Apply Temporal Midway Equalization.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "tmix"
+  {:description "Mix successive video frames.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "tonemap"
+  {:description "Conversion to/from different dynamic ranges.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "tonemap_opencl"
+  {:description "Perform HDR to SDR conversion with tonemapping.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "tonemap_vaapi"
+  {:description "VAAPI VPP for tone-mapping",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "tpad"
+  {:description "Temporarily pad video frames.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "transpose"
+  {:description "Transpose input video.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "transpose_cuda"
+  {:description "Transpose input video using CUDA",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "transpose_opencl"
+  {:description "Transpose input video",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "transpose_vaapi"
+  {:description "VAAPI VPP for transpose",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "transpose_vulkan"
+  {:description "Transpose Vulkan Filter",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "treble"
+  {:description "Boost or cut upper frequencies.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "tremolo"
+  {:description "Apply tremolo effect.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "trim"
+  {:description
+   "Pick one continuous section from the input, drop the rest.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "unpremultiply"
+  {:description
+   "UnPreMultiply first stream with first plane of second stream.",
+   :flags #{:dynamic-inputs :slice-threads :support-timeline-internal},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "unsharp"
+  {:description "Sharpen or blur the input video.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "unsharp_opencl"
+  {:description "Apply unsharp mask to input video",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "untile"
+  {:description "Untile a frame into a sequence of frames.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "uspp"
+  {:description "Apply Ultra Simple / Slow Post-processing filter.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "v360"
+  {:description "Convert 360 projection of video.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "v360_vulkan"
+  {:description "Convert 360 projection of video.",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "vaguedenoiser"
+  {:description "Apply a Wavelet based Denoiser.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "varblur"
+  {:description "Apply Variable Blur filter.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "default", :media :video} {:name "radius", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "vectorscope"
+  {:description "Video vectorscope.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "vflip"
+  {:description "Flip the input video vertically.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "vflip_vulkan"
+  {:description "Vertically flip the input video in Vulkan",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "vfrdet"
+  {:description "Variable frame rate detect filter.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "vibrance"
+  {:description "Boost or alter saturation.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "vibrato"
+  {:description "Apply vibrato effect.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "vidstabdetect"
+  {:description
+   "Extract relative transformations, pass 1 of 2 for stabilization (see vidstabtransform for pass 2).",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "vidstabtransform"
+  {:description
+   "Transform the frames, pass 2 of 2 for stabilization (see vidstabdetect for pass 1).",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "vif"
+  {:description "Calculate the VIF between two video streams.",
+   :flags #{:metadata-only :slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "main", :media :video} {:name "reference", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "vignette"
+  {:description "Make or reverse a vignette effect.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "virtualbass"
+  {:description "Audio Virtual Bass.",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "vmafmotion"
+  {:description "Calculate the VMAF Motion score.",
+   :flags #{:metadata-only},
+   :inputs [{:name "reference", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "volume"
+  {:description "Change input volume.",
+   :flags #{:support-timeline-generic},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "volumedetect"
+  {:description "Detect audio volume.",
+   :flags #{:metadata-only},
+   :inputs [{:name "default", :media :audio}],
+   :outputs [{:name "default", :media :audio}]},
+  "vpp_amf"
+  {:description "AMF video scaling and format conversion",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "vpp_qsv"
+  {:description "Quick Sync Video \"VPP\"",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "vsrc_amf"
+  {:description "AMD AMF screen capture",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "vstack"
+  {:description "Stack video inputs vertically.",
+   :flags #{:dynamic-inputs :slice-threads},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "vstack_qsv"
+  {:description "\"Quick Sync Video\" vstack",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "vstack_vaapi"
+  {:description "\"VA-API\" vstack",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "w3fdif"
+  {:description "Apply Martin Weston three field deinterlace.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "waveform"
+  {:description "Video waveform monitor.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "weave"
+  {:description "Weave input video fields into frames.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "xbr"
+  {:description "Scale the input using xBR algorithm.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "xcorrelate"
+  {:description
+   "Cross-correlate first video stream with second video stream.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs
+   [{:name "primary", :media :video}
+    {:name "secondary", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "xfade"
+  {:description "Cross fade one video with another video.",
+   :flags #{:slice-threads},
+   :inputs
+   [{:name "main", :media :video} {:name "xfade", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "xfade_opencl"
+  {:description "Cross fade one video with another video.",
+   :flags #{},
+   :inputs
+   [{:name "main", :media :video} {:name "xfade", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "xfade_vulkan"
+  {:description "Cross fade one video with another video.",
+   :flags #{},
+   :inputs
+   [{:name "main", :media :video} {:name "xfade", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "xmedian"
+  {:description "Pick median pixels from several video inputs.",
+   :flags #{:dynamic-inputs :slice-threads :support-timeline-internal},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "xpsnr"
+  {:description
+   "Calculate the extended perceptually weighted peak signal-to-noise ratio (XPSNR) between two video streams.",
+   :flags #{:metadata-only :support-timeline-internal},
+   :inputs
+   [{:name "main", :media :video} {:name "reference", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "xstack"
+  {:description "Stack video inputs into custom layout.",
+   :flags #{:dynamic-inputs :slice-threads},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "xstack_qsv"
+  {:description "\"Quick Sync Video\" xstack",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "xstack_vaapi"
+  {:description "\"VA-API\" xstack",
+   :flags #{:dynamic-inputs},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "yadif"
+  {:description "Deinterlace the input image.",
+   :flags #{:slice-threads :support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "yadif_cuda"
+  {:description "Deinterlace CUDA frames",
+   :flags #{:support-timeline-internal},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "yaepblur"
+  {:description "Yet another edge preserving blur filter.",
+   :flags #{:slice-threads :support-timeline-generic},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "yuvtestsrc"
+  {:description "Generate YUV test pattern.",
+   :flags #{},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "zmq"
+  {:description
+   "Receive commands through ZMQ and broker them to filters.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "zoneplate"
+  {:description "Generate zone-plate.",
+   :flags #{:slice-threads},
+   :inputs [],
+   :outputs [{:name "default", :media :video}]},
+  "zoompan"
+  {:description "Apply Zoom & Pan effect.",
+   :flags #{},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]},
+  "zscale"
+  {:description "Apply resizing, colorspace and bit depth conversion.",
+   :flags #{:slice-threads},
+   :inputs [{:name "default", :media :video}],
+   :outputs [{:name "default", :media :video}]}}}

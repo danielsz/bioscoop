@@ -1,0 +1,7 @@
+{:paths ["src" "test"]
+ :jolt/native [{:name "avfilter"
+                :linux  ["libavfilter.so.12" "libavfilter.so.7" "libavfilter.so"]
+                :darwin ["libavfilter.12.dylib" "libavfilter.dylib"]}
+               {:name "avutil"
+                :linux  ["libavutil.so.61" "libavutil.so.56" "libavutil.so"]
+                :darwin ["libavutil.61.dylib" "libavutil.dylib"]}]}
