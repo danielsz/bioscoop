@@ -27,7 +27,7 @@
 
 (deftest test-roundtrip
   (testing "DSL -> FFmpeg -> DSL roundtrip"
-    (let [original-dsl "(chain (scale 1920 1080) (overlay))"
+    (let [original-dsl "(chain (overlay) (scale 1920 1080))"
           compiled (compile-dsl original-dsl)
           ffmpeg-output (to-ffmpeg compiled)
           parsed-back (ffmpeg/parse ffmpeg-output)]

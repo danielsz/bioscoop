@@ -182,30 +182,34 @@
 
       {:filter-name ... :inputs [...] :outputs [...]}
 
-  and, for a known but unmodeled dynamic filter,
+  A known but unmodeled dynamic filter,
 
       {:filter-name ... :status :unmodeled-dynamic}
 
-  An unknown filter throws ex-info."
+ An unknown filter returns
+
+     {:filter-name ... :status :unknown-filter :table-resource ...}
+  "
   [filter-name options & {:keys [diagnostic?]}]
   (let [entry (get (:filters table) filter-name)]
-    (if-not entry
-      (throw (ex-info (str "Unknown FFmpeg filter: " filter-name)
-                      {:error-type     :unknown-filter
-                       :filter-name    filter-name
-                       :table-resource table-resource}))
-      (cond
-        (rules filter-name)
-        (cond-> (assoc ((rules filter-name) entry options)
-                       :filter-name filter-name)
-          diagnostic? (assoc :resolved-by :dynamic-rule))
+    (cond
+      (nil? entry) {:filter-name    filter-name
+                    :status         :unknown-filter
+                    :table-resource table-resource
+                    :explanation "Unknown filter"} ;; should be caught by bioscoop.resolve/resolve-function
 
-        (unmodeled? entry)
-        {:filter-name filter-name
-         :status      :unmodeled-dynamic}
+      (rules filter-name)
+      (cond-> (assoc ((rules filter-name) entry options)
+                     :filter-name filter-name)
+        diagnostic? (assoc :resolved-by :dynamic-rule))
 
-        :else
-        (cond-> {:filter-name filter-name
-                 :inputs      (:inputs entry)
-                 :outputs     (:outputs entry)}
-          diagnostic? (assoc :resolved-by :table))))))
+      (unmodeled? entry)
+      {:filter-name filter-name
+       :status      :unmodeled-dynamic
+       :explanation "Cannot validate filter: its pad count is option-dependent and unmodeled"}
+
+      :else
+      (cond-> {:filter-name filter-name
+               :inputs      (:inputs entry)
+               :outputs     (:outputs entry)}
+        diagnostic? (assoc :resolved-by :table)))))

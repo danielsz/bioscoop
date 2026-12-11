@@ -69,10 +69,10 @@
                                      h 1080
                                      x "10"
                                      y "20"]
-                                 (chain (scale w h)
-                                        (crop "800" "600" x y)
-                                        (overlay))))]
-      (is (= "scale=width=1920:height=1080,crop=out_w=800:w=600:out_h=10:h=20,overlay" (to-ffmpeg structures)))))
+                                 (chain (overlay)
+                                        (scale w h)
+                                        (crop "800" "600" x y))))]
+      (is (= "overlay,scale=width=1920:height=1080,crop=out_w=800:w=600:out_h=10:h=20" (to-ffmpeg structures)))))
 
   (testing "undefined function"
     (let [result (bioscoop (undefined-function 123))]
@@ -95,8 +95,8 @@
           macro-result (bioscoop (scale 1920 1080))]
       (is (= text-result macro-result)))
 
-    (let [text-result (dsl/compile-dsl "(chain (scale 1920 1080) (overlay))")
-          macro-result (bioscoop (chain (scale 1920 1080) (overlay)))]
+    (let [text-result (dsl/compile-dsl "(chain (overlay) (scale 1920 1080))")
+          macro-result (bioscoop (chain (overlay) (scale 1920 1080)))]
       (is (= text-result macro-result))))
   (testing "Complex let bindings"
     (let [text-result (dsl/compile-dsl "(let [width 1920 height 1080] (scale width height))")

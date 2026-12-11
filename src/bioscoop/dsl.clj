@@ -2,6 +2,7 @@
   (:require [instaparse.core :as insta]
             [clojure.string :as str]
             [bioscoop.domain.records :refer [make-filtergraph make-filterchain compose-filtergraphs with-input-labels with-output-labels ->Lambda]]
+            [bioscoop.domain.validate :refer [validate]]
             [bioscoop.parse :refer [dsl-parser]]
             [bioscoop.env :refer [make-env env-put]]
             [bioscoop.resolve :refer [resolve-function reserved-word-type resolve-symbol reserved-word?]]
@@ -169,6 +170,7 @@
 
 (defn run-ast [program-ast env]
   (let [result (transform-ast program-ast env)]
+    (validate result env)
     (reset! last-errors @(:errors env))
     result))
 

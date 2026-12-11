@@ -38,11 +38,11 @@
     :dsl "(scale 1920 1080) (overlay)"
     :expected "scale=width=1920:height=1080;overlay"}
    {:title "Filterchain"
-    :dsl "(chain (scale 1920 1080) (overlay))"
-    :expected "scale=width=1920:height=1080,overlay"}
+    :dsl "(chain (overlay) (scale 1920 1080))"
+    :expected "overlay,scale=width=1920:height=1080"}
    {:title "Nested filterchains"
-    :dsl "(chain (scale \"1920\" \"1080\") (overlay)) (hflip)"
-    :expected "scale=width=1920:height=1080,overlay;hflip"}
+    :dsl "(chain (overlay) (scale \"1920\" \"1080\")) (hflip)"
+    :expected "overlay,scale=width=1920:height=1080;hflip"}
    {:title "Parent scope access and nesting"
     :dsl "(let [height 1920]
                  (let [width 1080]
@@ -80,8 +80,8 @@
     :dsl "[[in] (scale 1920 1080) [out]]"
     :expected "[in]scale=width=1920:height=1080[out]"}
    {:title "Padded graphs II"
-    :dsl "[[0][1] (chain (scale 1920 1080) (overlay)) [out]]"
-    :expected "[0][1]scale=width=1920:height=1080,overlay[out]"}
+    :dsl "[[0][1] (chain (overlay) (scale 1920 1080)) [out]]"
+    :expected "[0][1]overlay,scale=width=1920:height=1080[out]"}
    {:title "Args as maps"
     :dsl "(color {:color \"blue\" :size \"1920x1080\" :rate 24 :duration \"10\" :sar \"16/9\"})"
     :expected "color=color=blue:size=1920x1080:rate=24:duration=10:sar=16/9"}
@@ -125,19 +125,19 @@
 
   (testing "Filter chain - structural equivalence"
     (let [dsl "(chain 
-                 (scale 1920 1080)
-                 (overlay))"
+                 (overlay)
+                 (scale 1920 1080))"
           foo (compile-dsl dsl)
-          bar (ffmpeg/parse "scale=width=1920:height=1080,overlay")]
+          bar (ffmpeg/parse "overlay,scale=width=1920:height=1080")]
       (is (= foo bar))))
 
   (testing "nested chains - structural equivalence"
     (let [dsl "(chain 
-                 (scale 1920 1080)
-                 (overlay))
+                 (overlay)
+                 (scale 1920 1080))
                (hflip)"
           foo (compile-dsl dsl)
-          bar (ffmpeg/parse "scale=1920:1080,overlay;hflip")]
+          bar (ffmpeg/parse "overlay,scale=1920:1080;hflip")]
       (is (= foo bar))))
 
   (testing "coma in maps is insignificant"

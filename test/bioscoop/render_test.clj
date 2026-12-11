@@ -50,9 +50,9 @@
 
 (deftest test-to-dsl-chains-and-graphs
   (testing "Simple chain"
-    (let [structure (compile-dsl "(chain (scale 1920 1080) (overlay))")
+    (let [structure (compile-dsl "(chain (overlay) (scale 1920 1080))")
           back-to-dsl (to-dsl structure)]
-      (is (= "(chain (scale {:width 1920, :height 1080}) (overlay))" back-to-dsl))))
+      (is (= "(chain (overlay) (scale {:width 1920, :height 1080}))" back-to-dsl))))
 
   (testing "Simple graph"
     (let [structure (compile-dsl "(compose [[\"0:v\"] (scale 1920 1080) [\"s\"]] [[\"s\"] (overlay) [\"out\"]])")
@@ -62,7 +62,7 @@
 (deftest test-roundtrip-consistency
   (testing "DSL -> structure -> DSL roundtrip preserves semantics"
     (let [test-cases ["(scale 1920 1080)"
-                      "(chain (scale 1920 1080) (overlay))"
+                      "(chain (overlay) (scale 1920 1080))"
                       "(compose [[\"0:v\"] (scale 1920 1080) [\"s\"]] [[\"s\"] (overlay) [\"out\"]])"
                       "(hflip)"
                       "[[\"in\"] (scale 1920 1080)[\"scaled\"]]"
@@ -77,7 +77,7 @@
 
   (testing "FFmpeg compatibility is preserved"
     (let [test-cases ["(scale 1920 1080)"
-                      "(chain (scale 1920 1080) (overlay))"
+                      "(chain (overlay) (scale 1920 1080))"
                       "(compose [[\"0:v\"] (scale 1920 1080) [\"s\"]] [[\"s\"] (overlay) [\"out\"]])"]]
       (doseq [original-dsl test-cases]
         (let [original-structure (compile-dsl original-dsl)

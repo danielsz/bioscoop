@@ -61,7 +61,21 @@
              :arity-mismatch (fn [{:keys [fn expected got]}]
                                (ex-info "Arity mismatch" {:error-type :arity-mismatch
                                                           :explanation (str "Function expected " expected ", got " got "arguments")
-                                                          :symbol fn}))})
+                                                          :symbol fn}))
+             :chain-multipad (fn [{:keys [chain-index filter-name inputs outputs explanation]}]
+                               (ex-info explanation
+                                        {:error-type :chain-multipad
+                                         :chain-index chain-index
+                                         :filter-name filter-name
+                                         :inputs      inputs
+                                         :outputs     outputs
+                                         :explanation explanation}))
+             :invalid-filter (fn [{:keys [filter-name status explanation]}]
+                               (ex-info "Invalid filter"
+                                        {:error-type :invalid-filter
+                                         :filter-name filter-name
+                                         :status      status
+                                         :explanation explanation}))})
 
 (defn accumulate-error*
   ([env error]

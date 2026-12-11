@@ -14,7 +14,7 @@
 
 (deftest chain-with-the-same-filters-is-accepted
   (testing "the same filters composed sequentially are accepted"
-    (let [result (bioscoop (chain (scale 1920 1080) (overlay)))]
+    (let [result (bioscoop (chain (overlay) (scale 1920 1080)))]
       (is (= 1 (count (:chains result))))
       (is (nil? (seq @last-errors))))))
 

@@ -115,25 +115,25 @@
 
 (deftest unmodeled
   (testing "channelsplit has dynamic outputs and no rule"
-    (is (= {:filter-name "channelsplit" :status :unmodeled-dynamic}
-           (pads/signature "channelsplit" nil))))
+    (let [sig (pads/signature "channelsplit" nil)]
+      (is (= :unmodeled-dynamic (:status sig)))
+      (is (= "channelsplit" (:filter-name sig)))
+      (is (string? (:explanation sig)))))
 
   (testing "extractplanes has dynamic outputs and no rule"
     (is (= :unmodeled-dynamic (:status (pads/signature "extractplanes" nil))))))
 
 (deftest unknown-filter
-  (testing "signature throws"
-    (is (thrown-with-msg? clojure.lang.ExceptionInfo
-                          #"Unknown FFmpeg filter"
-                          (pads/signature "not-a-filter" nil))))
+  (testing "signature returns an unknown-filter status"
+    (let [sig (pads/signature "not-a-filter" nil)]
+      (is (= :unknown-filter (:status sig)))
+      (is (= "not-a-filter" (:filter-name sig)))
+      (is (= "pads/avfilter-12.8.edn" (:table-resource sig)))
+      (is (string? (:explanation sig)))))
 
-  (testing "ex-data identifies the filter and table"
-    (let [e (try
-              (pads/signature "not-a-filter" nil)
-              (catch clojure.lang.ExceptionInfo e e))]
-      (is (= :unknown-filter (:error-type (ex-data e))))
-      (is (= "not-a-filter"   (:filter-name (ex-data e))))
-      (is (= "pads/avfilter-12.8.edn" (:table-resource (ex-data e)))))))
+  (testing "diagnostic form preserves the status"
+    (is (= :unknown-filter
+           (:status (pads/signature "not-a-filter" nil :diagnostic? true))))))
 
 ;;; Diagnostics
 
@@ -160,12 +160,13 @@
     (is (= 2 (count (:inputs  (pads/signature "overlay" nil {:diagnostic? true}))))))
 
   (testing "unmodeled results have no :resolved-by"
-    (is (= {:filter-name "channelsplit" :status :unmodeled-dynamic}
-           (pads/signature "channelsplit" nil :diagnostic? true))))
+    (let [sig (pads/signature "channelsplit" nil :diagnostic? true)]
+      (is (= :unmodeled-dynamic (:status sig)))
+      (is (nil? (:resolved-by sig)))))
 
-  (testing "unknown still throws"
-    (is (thrown? clojure.lang.ExceptionInfo
-                 (pads/signature "not-a-filter" nil :diagnostic? true)))))
+  (testing "unknown returns a status"
+    (is (= :unknown-filter
+           (:status (pads/signature "not-a-filter" nil :diagnostic? true))))))
 
 ;;; Internal guard
 
