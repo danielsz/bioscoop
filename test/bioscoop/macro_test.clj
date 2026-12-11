@@ -60,8 +60,8 @@
     (let [structures (bioscoop [["input"] (scale 1920 1080) ["scaled"]])]
       (is (= "[input]scale=width=1920:height=1080[scaled]" (to-ffmpeg structures))))
     (testing "We can have multiple strings in a label"
-      (let [result (bioscoop [["0:v" "1:v"] (chain (scale 1920 1080) (crop "222")) ["v01"]])]
-        (is (= "[0:v][1:v]scale=width=1920:height=1080,crop=out_w=222[v01]" (to-ffmpeg result))))))
+      (let [result (bioscoop [["0:v" "1:v"] (overlay) ["v01"]])]
+        (is (= "[0:v][1:v]overlay[v01]" (to-ffmpeg result))))))
 
 
   (testing "complex expression"
@@ -218,17 +218,17 @@
 (deftest padded-graph
   (testing "single filter"
     (do (defgraph my-crop (crop "220"))
-        (let [structures (bioscoop [["in"]["off"] my-crop ["out"]])]
-          (is (= "[in][off]crop=out_w=220[out]" (to-ffmpeg structures))))))
+        (let [structures (bioscoop [["in"] my-crop ["out"]])]
+          (is (= "[in]crop=out_w=220[out]" (to-ffmpeg structures))))))
   (testing "inline filterchain"
-    (let [structures (bioscoop [["in"]["off"] (chain (scale 1920 1080) (crop "220")) ["out"]])]
-      (is (= "[in][off]scale=width=1920:height=1080,crop=out_w=220[out]" (to-ffmpeg structures)))))
+    (let [structures (bioscoop [["in"] (chain (scale 1920 1080) (crop "220")) ["out"]])]
+      (is (= "[in]scale=width=1920:height=1080,crop=out_w=220[out]" (to-ffmpeg structures)))))
   (testing "multiple filters"
     (defgraph foo (let [shade "red"
                         background-color (color {:c shade :size "1920x1280" :rate 25 :duration 16})]
                     (chain background-color (scale 450 300))))
-    (let [structures (bioscoop [["in"]["off"] foo ["out"]])]
-      (is (= "[in][off]color=c=red:size=1920x1280:rate=25:duration=16,scale=width=450:height=300[out]" (to-ffmpeg structures))))))
+    (let [structures (bioscoop [foo ["out"]])]
+      (is (= "color=c=red:size=1920x1280:rate=25:duration=16,scale=width=450:height=300[out]" (to-ffmpeg structures))))))
 
 (deftest composition
   (testing "we can compose filtergraphs"
@@ -239,11 +239,11 @@
   (testing "we can compose padded filtergraphs"
     (do (defgraph my-scale (scale 1920 1080))
         (defgraph my-crop (scale "1920" "1080"))
-        (let [result (bioscoop (let [a [["0:v"] my-scale ["v0a"] ["v0b"]]
+        (let [result (bioscoop (let [a [["0:v"] my-scale ["v0a"]]
                                      b [["v0a"] my-crop ["v0"]]]
                                  (compose a b)))]
           (is (= 2 (count (.-chains result)))))
-        (let [result (bioscoop (compose [["0:v"] my-scale ["v0a"] ["v0b"]]
+        (let [result (bioscoop (compose [["0:v"] my-scale ["v0a"]]
                                         [["v0a"] my-crop ["v0"]]))]
           (is (= 2 (count (.-chains result)))))))
   (testing "we can compose inline filtergraphs"
@@ -303,7 +303,7 @@
       (refer-clojure)
       (require '[bioscoop.macro :refer [bioscoop defgraph]] '[bioscoop.built-in])
       (eval '(defgraph foo (testsrc))))
-    (is (= "[0]testsrc[1];[3]crop=out_w=111[2]" (to-ffmpeg (bioscoop (compose [["0"] bioscoop.masterpiece/foo ["1"]] [["3"] (crop "111") ["2"]]))))))
+    (is (= "testsrc[1];[3]crop=out_w=111[2]" (to-ffmpeg (bioscoop (compose [bioscoop.masterpiece/foo ["1"]] [["3"] (crop "111") ["2"]]))))))
   (testing "Able to resolve another Var in another namespace"
     (create-ns 'bioscoop.masterpiece)
     (binding [*ns* (the-ns 'bioscoop.masterpiece)]
@@ -312,7 +312,7 @@
       (eval '(do
                (defgraph masterpiece (testsrc))
                (intern 'user 'qux masterpiece))))
-    (is (= "[0]testsrc[1];[3]crop=out_w=111[2]" (to-ffmpeg (bioscoop (compose [["0"] user/qux ["1"]] [["3"] (crop "111") ["2"]]))))))
+    (is (= "testsrc[1];[3]crop=out_w=111[2]" (to-ffmpeg (bioscoop (compose [user/qux ["1"]] [["3"] (crop "111") ["2"]]))))))
   (testing "Able to resolve a function in another namespace"
     (create-ns 'bioscoop.masterpiece)
     (binding [*ns* (the-ns 'bioscoop.masterpiece)]
@@ -321,12 +321,12 @@
       (eval '(do
                (intern *ns* 'another (fn [size] (bioscoop (testsrc {:size size}))))
                (intern 'user 'qux #'another))))
-    (is (= "[0]testsrc=size=320x240[1];[3]crop=out_w=111[2]" (to-ffmpeg (bioscoop (compose [["0"] (user/qux "320x240") ["1"]] [["3"] (crop "111") ["2"]])))))))
+    (is (= "testsrc=size=320x240[1];[3]crop=out_w=111[2]" (to-ffmpeg (bioscoop (compose [(user/qux "320x240") ["1"]] [["3"] (crop "111") ["2"]])))))))
 
 
 (defn n-transition [n offset]
   (bioscoop (for [i (range 0 n)]
-              [[(str "in" i)] (xfade {:transition "fade" :duration 1 :offset (+ i offset (* i offset))}) [(str "out" i)]])))
+              [[(str "in" i)] [(str "in" i "b")] (xfade {:transition "fade" :duration 1 :offset (+ i offset (* i offset))}) [(str "out" i)]])))
 
 (deftest macro-&env-binding
   (testing " Clojure macros have access to the local binding map at expansion time. We can generate code that injects those bindings into the DSL env at runtime"
@@ -334,7 +334,7 @@
     (intern *ns* 'n-transition #'bioscoop.macro-test/n-transition)
     (let [result (n-transition 3 9)]
       (is (instance? FilterGraph result))
-      (is (= (to-ffmpeg result) "[in0]xfade=transition=fade:duration=1:offset=9[out0];[in1]xfade=transition=fade:duration=1:offset=19[out1];[in2]xfade=transition=fade:duration=1:offset=29[out2]")))))
+      (is (= (to-ffmpeg result) "[in0][in0b]xfade=transition=fade:duration=1:offset=9[out0];[in1][in1b]xfade=transition=fade:duration=1:offset=19[out1];[in2][in2b]xfade=transition=fade:duration=1:offset=29[out2]")))))
 
 (deftest namespaced-environment
   (testing "graph definitions"

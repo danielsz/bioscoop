@@ -86,14 +86,14 @@
     :dsl "(color {:color \"blue\" :size \"1920x1080\" :rate 24 :duration \"10\" :sar \"16/9\"})"
     :expected "color=color=blue:size=1920x1080:rate=24:duration=10:sar=16/9"}
    {:title "Inline filterchain"
-    :dsl "[[in][off] (chain (scale 1920 1080) (crop \"220\")) [out]]"
-    :expected "[in][off]scale=width=1920:height=1080,crop=out_w=220[out]"}
+    :dsl "[[in] (chain (scale 1920 1080) (crop \"220\")) [out]]"
+    :expected "[in]scale=width=1920:height=1080,crop=out_w=220[out]"}
    {:title "Single filter"
-    :dsl "(defgraph my-crop (crop \"220\"))\n[[in][off] my-crop [out]]"
-    :expected "[in][off]crop=out_w=220[out]"}
+    :dsl "(defgraph my-crop (crop \"220\"))\n[[in] my-crop [out]]"
+    :expected "[in]crop=out_w=220[out]"}
    {:title "Filterchain with two filters"
-    :dsl "(defgraph my-scale (chain (scale 1920 1080) (crop \"220\")))\n[[in][off] my-scale [out]]"
-    :expected "[in][off]scale=width=1920:height=1080,crop=out_w=220[out]"}
+    :dsl "(defgraph my-scale (chain (scale 1920 1080) (crop \"220\")))\n[[in] my-scale [out]]"
+    :expected "[in]scale=width=1920:height=1080,crop=out_w=220[out]"}
    {:title "Let bindings"
     :dsl "(let [size 1920] (scale size size))"
     :expected "scale=width=1920:height=1920"}
@@ -283,7 +283,7 @@
       (let [result (compile-dsl "(for [i (range 3)] (lagfun {:decay (/ (- 99.0 i) 100.0)}))")]
         (is (= "lagfun=decay=0.99;lagfun=decay=0.98;lagfun=decay=0.97" (to-ffmpeg result)))))
     (testing "loop variable is in scope for input/output label expressions"
-      (let [result (compile-dsl "[[(for [i (range 2)] (str \"v\" i))] (scale) [(for [i (range 2)] (str \"out\" i))]]")
+      (let [result (compile-dsl "[[(for [i (range 2)] (str \"v\" i))] (concat {:n 1 :v 2 :a 0}) [(for [i (range 2)] (str \"out\" i))]]")
             filter (first (:filters (first (:chains result))))]
         (is (= (get-input-labels filter) ["v0" "v1"]))
         (is (= (get-output-labels filter) ["out0" "out1"]))))
@@ -310,11 +310,11 @@
       (let [result (compile-dsl "(for [i (range 0 4)] [[(if (zero? i) (str \"out\" i) (str \"t\" i))](scale)])")]
         (is (= (to-ffmpeg result) "[out0]scale;[t1]scale;[t2]scale;[t3]scale"))))
     (testing "for binding in label position")
-    (let [result (compile-dsl "[[(for [i (range 3)] (str \"i\" i))] (scale)[\"out\"]]")]
-      (is (= (to-ffmpeg result) "[i0][i1][i2]scale[out]")))
+    (let [result (compile-dsl "[[(for [i (range 3)] (str \"i\" i))] (hstack {:inputs 3})[\"out\"]]")]
+      (is (= (to-ffmpeg result) "[i0][i1][i2]hstack=inputs=3[out]")))
     (testing "interleaving values in label position requires alias due to ffmpeg filter bearing same name")
-    (let [result (compile-dsl "[[(interleave_ (for [i (range 3)] (str \"foo\" i)) (for [i (range 3)] (str \"bar\" i)))] (hue) [\"out\"]]")]
-      (is (= (to-ffmpeg result) "[foo0][bar0][foo1][bar1][foo2][bar2]hue[out]")))))
+    (let [result (compile-dsl "[[(interleave_ (for [i (range 3)] (str \"foo\" i)) (for [i (range 3)] (str \"bar\" i)))] (hstack {:inputs 6}) [\"out\"]]")]
+      (is (= (to-ffmpeg result) "[foo0][bar0][foo1][bar1][foo2][bar2]hstack=inputs=6[out]")))))
 
 (deftest defgraph
   (testing "Parsing graph definitions is done for their side effects"

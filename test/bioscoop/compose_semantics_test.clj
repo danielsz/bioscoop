@@ -22,6 +22,6 @@
   (testing "a compose with boundary labels is accepted"
     (let [result (bioscoop
                    (compose [["0:v"] (scale 1920 1080) ["s"]]
-                            [["s"] (overlay) ["out"]]))]
+                            [["s"] ["1:v"] (overlay) ["out"]]))]
       (is (= 2 (count (:chains result))))
       (is (nil? (seq @last-errors))))))

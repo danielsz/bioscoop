@@ -11,18 +11,16 @@
                                             :value-type (type sym)
                                             :error-type :not-a-filtergraph
                                             :explanation "Every Bioscoop expression must produce a filter, chain, or graph"}))
-             :reserved-word (fn [sym] (let [explanation (str "Reserved word: '" sym "'\n"
-                                                         "This is the name of an existing ffmpeg filter and is reserved. Please use a different name")]
-                                       (ex-info explanation
-                                                {:symbol sym
-                                                 :error-type :reserved-word
-                                                 :explanation explanation})))
-             :clj-reserved-word  (fn [sym] (let [explanation (str "Reserved word: '" sym "'\n"
-                                                                 "You are binding a clojure.core name in the let binding. Caution advised")]
-                                       (ex-info explanation
-                                                {:symbol sym
-                                                 :error-type :clj-reserved-word
-                                                 :explanation explanation})))
+             :reserved-word (fn [sym] (ex-info (str "Reserved word: " sym)
+                                              {:symbol sym
+                                               :error-type :reserved-word
+                                               :explanation (str "Reserved word: '" sym "'\n"
+                                                                 "This is the name of an existing ffmpeg filter and is reserved. Please use a different name")}))
+             :clj-reserved-word  (fn [sym] (ex-info "Clojure name redefined"
+                                                   {:symbol sym
+                                                    :error-type :clj-reserved-word
+                                                    :explanation (str "Reserved word: '" sym "'\n"
+                                                                      "You are binding a clojure.core name in the let binding. Caution advised")}))
              :unresolved-function (fn [sym] (ex-info "Cannot resolve function" {:error-type :unresolved-function
                                                                                 :explanation "Cannot resolve function"
                                                                                 :symbol sym }))
@@ -33,10 +31,10 @@
                                                                                 :error-type :invalid-parameter
                                                                                 :explanation (s/explain-str spec sym)
                                                                                 :explanation-data (s/explain-data spec sym)}))
-             :padded-graph-multiple-filterchains (fn [sym] (ex-info "You can only label pads on a filtergraph that consists of one and only one filterchain."
+             :padded-graph-multiple-filterchains (fn [sym] (ex-info "Cannot label a multi-chain filtergraph"
                                                                    {:symbol sym
-                                                                    :error-type :padded-graph
-                                                                    :explanation "Multiple filterchains found. You can only label pads one filterchain at the time"}))
+                                                                    :error-type :padded-graph-multiple-filterchains
+                                                                    :explanation "Labels attach to exactly one filterchain; this expression produced multiple. Use compose to wire them, or label each chain separately."}))
              :padded-graph-empty-chain (fn [sym] (ex-info "Cannot label pads on an empty filterchain"
                                                          {:symbol sym
                                                           :error-type :padded-graph-empty-chain
@@ -49,7 +47,7 @@
                                                            {:value       sym
                                                             :error-type  :chain-parallel-filtergraph
                                                             :explanation "chain requires linear filter sequences. A filtergraph with multiple chains represents parallel structure that cannot be flattened into a single chain. Use compose instead."}))
-             :compose-unlabeled-chain (fn [graph] (ex-info "compose requires boundary labels"
+             :compose-unlabeled-chain (fn [graph] (ex-info "Compose requires boundary labels"
                                                           {:error-type :compose-unlabeled-chain
                                                            :chain-count (count (:chains graph))
                                                            :explanation "compose builds a parallel filtergraph. A multi-chain compose with no input or output labels has no defined connections between its chains. Use chain for sequential composition, or add input/output labels to wire each chain."}))
@@ -63,7 +61,7 @@
                                                           :explanation (str "Function expected " expected ", got " got "arguments")
                                                           :symbol fn}))
              :chain-multipad (fn [{:keys [chain-index filter-name inputs outputs explanation]}]
-                               (ex-info explanation
+                               (ex-info (str "Invalid filterchain shape: " filter-name)
                                         {:error-type :chain-multipad
                                          :chain-index chain-index
                                          :filter-name filter-name
@@ -71,11 +69,32 @@
                                          :outputs     outputs
                                          :explanation explanation}))
              :invalid-filter (fn [{:keys [filter-name status explanation]}]
-                               (ex-info "Invalid filter"
+                               (ex-info (str "Invalid filter: " filter-name)
                                         {:error-type :invalid-filter
                                          :filter-name filter-name
                                          :status      status
-                                         :explanation explanation}))})
+                                         :explanation explanation}))
+             :padded-graph-label-count (fn [{:keys [chain-index filter-index filter-name side labels label-count pad-count explanation]}]
+                                         (ex-info (str "Label count mismatch: " filter-name " " (name side))
+                                                  {:error-type  :padded-graph-label-count
+                                                   :chain-index  chain-index
+                                                   :filter-index filter-index
+                                                   :filter-name  filter-name
+                                                   :side         side
+                                                   :labels       labels
+                                                   :label-count  label-count
+                                                   :pad-count    pad-count
+                                                   :explanation  explanation}))
+             :padded-graph-label-placement (fn [{:keys [chain-index filter-index filter-name side labels explanation]}]
+                                             (ex-info (str "Misplaced labels: " filter-name " " (name side))
+                                                      {:error-type  :padded-graph-label-placement
+                                                       :chain-index  chain-index
+                                                       :filter-index filter-index
+                                                       :filter-name  filter-name
+                                                       :side         side
+                                                       :labels       labels
+                                                       :explanation  explanation}))
+})
 
 (defn accumulate-error*
   ([env error]

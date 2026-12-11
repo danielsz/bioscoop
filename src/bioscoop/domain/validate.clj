@@ -73,15 +73,81 @@
                :chain-multipad))))))))
 
 
+(defn- labels-of [entry side]
+  (get (:filter entry)
+       (case side :input :input-labels :output :output-labels)))
+
+(defn- pad-count [entry side]
+  (count (get (:signature entry)
+              (case side :input :inputs :output :outputs))))
+
+(defn- check-boundary-count
+       [chain-index entry filter-index side env]
+       (let [labels (labels-of entry side)
+             pads   (pad-count entry side)]
+         (when (and (seq labels) (not= (count labels) pads))
+           (accumulate-error
+            env
+            {:chain-index  chain-index
+             :filter-index filter-index
+             :filter-name  (:name (:filter entry))
+             :side         side
+             :labels       labels
+             :label-count  (count labels)
+             :pad-count    pads
+             :explanation  (str "filter at index " filter-index " has "
+                                (count labels) " " (name side) " label(s) but "
+                                pads " " (name side) " pad(s); label all pads or none")}
+            :padded-graph-label-count))))
+
+
+(defn- check-placement
+  [chain-index entry filter-index side env]
+  (let [labels (labels-of entry side)]
+    (when (seq labels)
+      (accumulate-error
+       env
+       {:chain-index  chain-index
+        :filter-index filter-index
+        :filter-name  (:name (:filter entry))
+        :side         side
+        :labels       labels
+        :explanation  (str "filter at index " filter-index " has " (name side) " labels but is not at the chain boundary; labels are only valid on the first filter's inputs and the last filter's outputs.")}
+       :padded-graph-label-placement))))
+
+(defn- check-labels
+  "Exact-if-any boundary label counts and label placement."
+  [chain-index resolved-chain env]
+  (let [n (count resolved-chain)]
+    (when (pos? n)
+      (let [first-entry (first resolved-chain)
+            last-entry  (last resolved-chain)]
+
+        (check-boundary-count chain-index first-entry 0 :input env)
+        (check-boundary-count chain-index last-entry (dec n) :output env)
+
+        (when (> n 1)
+          ;; Internal sides of the boundary filters.
+          (check-placement chain-index first-entry 0 :output env)
+          (check-placement chain-index last-entry (dec n) :input env)
+
+          ;; Interior filters may not carry labels at all.
+          (doseq [[i entry] (map-indexed vector resolved-chain)
+                  :when (and (pos? i) (< i (dec n)))]
+            (check-placement chain-index entry i :input env)
+            (check-placement chain-index entry i :output env)))))))
+
 (defn- validate-chain [chain env chain-index]
-  (let [resolved (mapv resolve-filter (:filters chain))]
-    (doseq [{:keys [status filter explanation]} resolved :when status]
+  (let [resolved-chain (mapv resolve-filter (:filters chain))]
+    (doseq [{:keys [status filter explanation]} resolved-chain
+            :when (= status :unknown-filter)]
       (accumulate-error env
                         {:filter-name (:name filter)
                          :status      status
                          :explanation explanation} :invalid-filter))
-    (when-not (some :status resolved)
-      (check-chain chain-index resolved env))))
+    (when-not (some :status resolved-chain)
+      (check-chain chain-index resolved-chain env)
+      (check-labels chain-index resolved-chain env))))
 
 (defn validate
   "Accumulate validation errors in `env` and return `graph`.

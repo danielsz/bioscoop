@@ -112,7 +112,7 @@
            (to-ffmpeg (compile-dsl "[[\"0:v\"] (chain (scale 1920 1080) (eq)) [\"out\"]]")))))
 
   (testing "multiple input labels"
-    (let [result (compile-dsl "[[\"0:v\"][\"1:v\"] (chain (scale 1920 1080)) [\"out\"]]")]
+    (let [result (compile-dsl "[[\"0:v\"][\"1:v\"] (overlay) [\"out\"]]")]
       (is (= ["0:v" "1:v"] (get-input-labels (first-filter result))))))
 
   (testing "no labels — chain still renders correctly"
