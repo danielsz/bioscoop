@@ -254,8 +254,8 @@
                                      [["v0a"] my-crop ["v0"]]))]
       (is (= 2 (count (.-chains result))))))
   (testing "normal form"
-    (let [result (bioscoop (compose [[0] (chain (scale 133 220)) [1]] [[0] (crop "111") [1]]))]
-      (is (= "[0]scale=width=133:height=220[1];[0]crop=out_w=111[1]" (to-ffmpeg result))))))
+    (let [result (bioscoop (compose [[0] (chain (scale 133 220)) [1]] [[0] (crop "111") [2]]))]
+      (is (= "[0]scale=width=133:height=220[1];[0]crop=out_w=111[2]" (to-ffmpeg result))))))
 
 (deftest ambiguity
   (testing "detect name shadowing in let binding"
@@ -267,7 +267,7 @@
     ;; The local binding takes precedence.
     (do (defgraph foo (scale 1920 1080))
         (is (instance? FilterGraph (bioscoop (let [foo 1]
-                                               (compose [[0] (chain (scale {:width 1920 :height foo})) [1]] [[0] foo [1]]))))))))
+                                               (compose [[0] (chain (scale {:width 1920 :height foo})) [1]] [[0] foo [2]]))))))))
 
 
 (defn n-fun [n]

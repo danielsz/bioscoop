@@ -1,6 +1,7 @@
 (ns bioscoop.domain.pads-test
   (:require [clojure.test :refer [deftest testing is]]
-            [bioscoop.domain.pads :as pads]))
+            [bioscoop.domain.pads :as pads]
+            [bioscoop.domain.pads.rules :as rules]))
 
 ;;; Static signatures (from the generated table)
 
@@ -172,4 +173,4 @@
 
 (deftest pad-media-guard
   (testing "invalid media fails the :pre assertion"
-    (is (thrown? AssertionError (#'pads/pad :bogus)))))
+    (is (thrown? AssertionError (#'rules/pad :bogus)))))

@@ -63,6 +63,7 @@
           data (ex-data (first errs))]
       (is (= [:chain-multipad] (error-types errs)))
       (is (= "overlay" (:filter-name data)))
+      (is (= 1 (:filter-index data)))
       (is (= 2 (:inputs data)))
       (is (str/includes? (:explanation data) "must have exactly one input"))))
 
@@ -71,6 +72,7 @@
           data (ex-data (first errs))]
       (is (= [:chain-multipad] (error-types errs)))
       (is (= "split" (:filter-name data)))
+      (is (= 0 (:filter-index data)))
       (is (= 2 (:outputs data)))
       (is (str/includes? (:explanation data) "must have exactly one output"))))
 
@@ -79,6 +81,7 @@
           data (ex-data (first errs))]
       (is (= [:chain-multipad] (error-types errs)))
       (is (= "split" (:filter-name data)))
+      (is (= 1 (:filter-index data)))
       (is (str/includes? (:explanation data) "one input and one output"))))
 
   (testing "both boundary violations are reported"
@@ -182,6 +185,79 @@
           _       (bioscoop (chain (crop {:out_w "100"}) labeled))]
       (is (some #(= :padded-graph-label-placement (:error-type (ex-data %)))
                 @last-errors)))))
+
+(deftest label-wiring
+  (testing "a label defined by two output pads is rejected"
+    (let [errs (errors (graph (chain (fl "scale" [] ["x"]))
+                              (chain (fl "scale" [] ["x"]))))
+          data (ex-data (first errs))]
+      (is (= [:padded-graph-label-duplicate] (error-types errs)))
+      (is (= "x" (:label data)))
+      (is (= [0 1] (mapv :chain-index (:definitions data))))))
+
+  (testing "a label defined twice by one filter's pads is rejected"
+    (let [errs (errors (graph (chain (fl "split" ["in"] ["x" "x"]))))
+          data (ex-data (first errs))]
+      (is (= [:padded-graph-label-duplicate] (error-types errs)))
+      (is (= [0 1] (mapv :pad-index (:definitions data))))))
+
+  (testing "a produced label consumed by two chains is rejected"
+    (let [errs (errors (graph (chain (fl "split" [] ["x" "y"]))
+                              (chain (fl "hflip" ["x"] ["a"]))
+                              (chain (fl "vflip" ["x"] ["b"]))))
+          data (ex-data (first errs))]
+      (is (= [:padded-graph-label-fan-out] (error-types errs)))
+      (is (= "x" (:label data)))
+      (is (= {:chain-index 0 :filter-index 0 :filter-name "split" :pad-index 0}
+             (:definition data)))
+      (is (= [1 2] (mapv :chain-index (:consumers data))))))
+
+  (testing "a produced label filling two pads of one filter is rejected"
+    (is (= [:padded-graph-label-fan-out]
+           (error-types (errors (graph (chain (fl "split" [] ["x" "y"]))
+                                       (chain (fl "overlay" ["x" "x"] ["out"]))))))))
+
+  (testing "source labels may be consumed any number of times"
+    (is (empty? (errors (graph (chain (fl "scale" ["0:v"] ["a"]))
+                              (chain (fl "crop" ["0:v"] ["b"]))))))
+    (is (empty? (errors (graph (chain (fl "overlay" ["0:v" "0:v"] ["out"])))))))
+
+  (testing "split outputs fan out legitimately"
+    (is (empty? (errors (graph (chain (fl "split" ["0:v"] ["x" "y"]))
+                              (chain (fl "hflip" ["x"] ["a"]))
+                              (chain (fl "vflip" ["y"] ["b"])))))))
+
+  (testing "a produced label with no consumer is a graph output"
+    (is (empty? (errors (graph (chain (fl "split" [] ["x" "y"]))
+                              (chain (fl "hflip" ["x"] ["a"])))))))
+
+  (testing "an unresolved chain suppresses the wiring check"
+    (is (empty? (errors (graph (chain (fl "channelsplit" [] ["x"]))
+                              (chain (fl "hflip" ["x"] ["a"]))
+                              (chain (fl "vflip" ["x"] ["b"]))))))))
+
+(deftest label-wiring-end-to-end
+  (testing "reusing a produced label is rejected"
+    (dsl/compile-dsl "(compose [[\"0:v\"] (scale 1920 1080) [\"x\"]]
+                              [[\"x\"] (hflip) [\"a\"]]
+                              [[\"x\"] (vflip) [\"b\"]])")
+    (is (some #(= :padded-graph-label-fan-out (:error-type (ex-data %))) @last-errors)))
+
+  (testing "duplicate produced labels are rejected"
+    (dsl/compile-dsl "(compose [[\"0:v\"] (scale 1920 1080) [\"x\"]]
+                              [[\"0:v\"] (scale 960 540) [\"x\"]])")
+    (is (some #(= :padded-graph-label-duplicate (:error-type (ex-data %))) @last-errors)))
+
+  (testing "sharing a source label is accepted"
+    (dsl/compile-dsl "(compose [[\"0:v\"] (scale 1920 1080) [\"a\"]]
+                              [[\"0:v\"] (crop \"100\" \"100\" \"0\" \"0\") [\"b\"]])")
+    (is (empty? @last-errors)))
+
+  (testing "split fan-out is accepted"
+    (dsl/compile-dsl "(compose [[\"0:v\"] (split) [\"x\"][\"y\"]]
+                              [[\"x\"] (hflip) [\"a\"]]
+                              [[\"y\"] (vflip) [\"b\"]])")
+    (is (empty? @last-errors))))
 
 (deftest env-arity
   (testing "the env arity accumulates and returns the graph"

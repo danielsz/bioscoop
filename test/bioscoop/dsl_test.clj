@@ -74,8 +74,8 @@
     :dsl "(defgraph x (chain (scale 1920 1080) (hflip))) (defgraph y (vflip)) (compose [[\"0:v\"] x [\"s\"]] [[\"s\"] y [\"out\"]])"
     :expected "[0:v]scale=width=1920:height=1080,hflip[s];[s]vflip[out]"}
    {:title "Compose III"
-    :dsl "(compose [[0] (chain (scale 133 220)) [1]] [[0] (crop \"111\") [1]])"
-    :expected "[0]scale=width=133:height=220[1];[0]crop=out_w=111[1]"}
+    :dsl "(compose [[0] (chain (scale 133 220)) [1]] [[0] (crop \"111\") [2]])"
+    :expected "[0]scale=width=133:height=220[1];[0]crop=out_w=111[2]"}
    {:title "Padded graphs"
     :dsl "[[in] (scale 1920 1080) [out]]"
     :expected "[in]scale=width=1920:height=1080[out]"}

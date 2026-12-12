@@ -60,10 +60,11 @@
                                (ex-info "Arity mismatch" {:error-type :arity-mismatch
                                                           :explanation (str "Function expected " expected ", got " got "arguments")
                                                           :symbol fn}))
-             :chain-multipad (fn [{:keys [chain-index filter-name inputs outputs explanation]}]
+             :chain-multipad (fn [{:keys [chain-index filter-index filter-name inputs outputs explanation]}]
                                (ex-info (str "Invalid filterchain shape: " filter-name)
                                         {:error-type :chain-multipad
                                          :chain-index chain-index
+                                         :filter-index filter-index
                                          :filter-name filter-name
                                          :inputs      inputs
                                          :outputs     outputs
@@ -94,7 +95,19 @@
                                                        :side         side
                                                        :labels       labels
                                                        :explanation  explanation}))
-})
+             :padded-graph-label-duplicate (fn [{:keys [label definitions explanation]}]
+                                             (ex-info (str "Duplicate label: " label)
+                                                      {:error-type  :padded-graph-label-duplicate
+                                                       :label       label
+                                                       :definitions definitions
+                                                       :explanation explanation}))
+             :padded-graph-label-fan-out   (fn [{:keys [label definition consumers explanation]}]
+                                             (ex-info (str "Label consumed more than once: " label)
+                                                      {:error-type  :padded-graph-label-fan-out
+                                                       :label       label
+                                                       :definition  definition
+                                                       :consumers   consumers
+                                                       :explanation explanation}))})
 
 (defn accumulate-error*
   ([env error]
