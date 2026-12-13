@@ -9,8 +9,10 @@
   (:require [bioscoop.domain.pads :as pads]
             [bioscoop.error-handling :refer [accumulate-error]]
             [bioscoop.domain.validate.chain.shape :refer [check-shape]]
+            [bioscoop.domain.validate.graph.label-sites :as label-sites]
             [bioscoop.domain.validate.graph.boundary-labels :refer [check-boundary-labels]]
-            [bioscoop.domain.validate.graph.label-wiring :refer [check-label-wiring]])
+            [bioscoop.domain.validate.graph.label-wiring :refer [check-label-wiring]]
+            [bioscoop.domain.validate.graph.label-media :refer [check-label-media]])
   (:import [bioscoop.domain.records FilterGraph FilterChain]))
 
 (defn- resolve-filter
@@ -52,7 +54,9 @@
               :when chain]
         (validate-chain chain-index chain env))
       (when (not-any? #(some :status %) (remove nil? resolved))
-        (check-label-wiring graph env))))
+        (let [sites (label-sites/collect resolved)]
+          (check-label-wiring sites env)
+          (check-label-media sites env)))))
   graph)
 
 

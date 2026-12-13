@@ -107,7 +107,14 @@
                                                        :label       label
                                                        :definition  definition
                                                        :consumers   consumers
-                                                       :explanation explanation}))})
+                                                       :explanation explanation}))
+             :padded-graph-label-media (fn [{:keys [label producer consumer explanation]}]
+                                         (ex-info (str "Label media mismatch: " label)
+                                                  {:error-type :padded-graph-label-media
+                                                   :label       label
+                                                   :producer    producer
+                                                   :consumer    consumer
+                                                   :explanation explanation}))})
 
 (defn accumulate-error*
   ([env error]

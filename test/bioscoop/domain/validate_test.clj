@@ -208,7 +208,8 @@
           data (ex-data (first errs))]
       (is (= [:padded-graph-label-fan-out] (error-types errs)))
       (is (= "x" (:label data)))
-      (is (= {:chain-index 0 :filter-index 0 :filter-name "split" :pad-index 0}
+      (is (= {:chain-index 0 :filter-index 0 :filter-name "split"
+              :pad-index   0 :media       :video}
              (:definition data)))
       (is (= [1 2] (mapv :chain-index (:consumers data))))))
 
@@ -257,6 +258,71 @@
     (dsl/compile-dsl "(compose [[\"0:v\"] (split) [\"x\"][\"y\"]]
                               [[\"x\"] (hflip) [\"a\"]]
                               [[\"y\"] (vflip) [\"b\"]])")
+    (is (empty? @last-errors))))
+
+(deftest label-media
+  (testing "a video label consumed by an audio pad is rejected"
+    (let [errs (errors (graph (chain (fl "scale" [] ["x"]))
+                              (chain (fl "volume" ["x"] ["out"]))))
+          data (ex-data (first errs))]
+      (is (= [:padded-graph-label-media] (error-types errs)))
+      (is (= "x" (:label data)))
+      (is (= "scale" (:filter-name (:producer data))))
+      (is (= :video (:media (:producer data))))
+      (is (= "volume" (:filter-name (:consumer data))))
+      (is (= :audio (:media (:consumer data))))))
+
+  (testing "an audio label consumed by a video pad is rejected"
+    (let [errs (errors (graph (chain (fl "volume" [] ["x"]))
+                              (chain (fl "scale" ["x"] ["out"]))))
+          data (ex-data (first errs))]
+      (is (= [:padded-graph-label-media] (error-types errs)))
+      (is (= :audio (:media (:producer data))))
+      (is (= :video (:media (:consumer data))))))
+
+  (testing "same-media links are accepted"
+    (is (empty? (errors (graph (chain (fl "scale" [] ["x"]))
+                              (chain (fl "hflip" ["x"] ["out"]))))))
+    (is (empty? (errors (graph (chain (fl "volume" [] ["x"]))
+                              (chain (fl "anull" ["x"] ["out"])))))))
+
+  (testing "a fan-out with one wrong consumer reports both errors"
+    (let [errs (errors (graph (chain (fl "split" [] ["x" "y"]))
+                              (chain (fl "hflip" ["x"] ["a"]))
+                              (chain (fl "volume" ["x"] ["b"]))))
+          media (some #(when (= :padded-graph-label-media (:error-type (ex-data %))) %)
+                      errs)]
+      (is (= [:padded-graph-label-fan-out :padded-graph-label-media]
+             (error-types errs)))
+      (is (= "volume" (:filter-name (:consumer (ex-data media)))))))
+
+  (testing "duplicate definitions suppress the media comparison"
+    (is (= [:padded-graph-label-duplicate]
+           (error-types (errors (graph (chain (fl "volume" [] ["x"]))
+                                       (chain (fl "scale" [] ["x"]))
+                                       (chain (fl "scale" ["x"] ["out"]))))))))
+
+  (testing "an unresolved chain suppresses the media check"
+    (is (empty? (errors (graph (chain (fl "channelsplit" [] ["x"]))
+                              (chain (fl "volume" ["x"] ["out"]))))))))
+
+(deftest label-media-end-to-end
+  (testing "video into an audio filter is rejected"
+    (dsl/compile-dsl "(compose [[\"0:v\"] (scale 1920 1080) [\"x\"]]
+                              [[\"x\"] (volume) [\"out\"]])")
+    (is (some #(= :padded-graph-label-media (:error-type (ex-data %))) @last-errors)))
+
+  (testing "audio into a video filter is rejected"
+    (dsl/compile-dsl "(compose [[\"0:a\"] (volume) [\"x\"]]
+                              [[\"x\"] (scale 1920 1080) [\"out\"]])")
+    (is (some #(= :padded-graph-label-media (:error-type (ex-data %))) @last-errors)))
+
+  (testing "same-media links are accepted"
+    (dsl/compile-dsl "(compose [[\"0:a\"] (volume) [\"x\"]]
+                              [[\"x\"] (atempo) [\"out\"]])")
+    (is (empty? @last-errors))
+    (dsl/compile-dsl "(compose [[\"0:v\"] (scale 1920 1080) [\"x\"]]
+                              [[\"x\"] (hflip) [\"out\"]])")
     (is (empty? @last-errors))))
 
 (deftest env-arity
