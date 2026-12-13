@@ -1,15 +1,14 @@
 (ns bioscoop.render
   (:require [clojure.string :as str]
-            [bioscoop.domain.records :refer [get-input-labels get-output-labels]]
-            [clojure.tools.logging :as log])
+            [bioscoop.domain.records :refer [get-input-labels get-output-labels]])
   (:import [bioscoop.domain.records Filter FilterChain FilterGraph]))
 
 (declare drop-namespace-from-map)
 
 (defn- filter-to-dsl [f]
   (let [{:keys [name args]} f
-        in    (:input-labels f)
-        out   (:output-labels f)
+        in    (get-input-labels f)
+        out   (get-output-labels f)
         call  (if args
                 (str (apply list [(symbol name)
                                   (drop-namespace-from-map args)]))

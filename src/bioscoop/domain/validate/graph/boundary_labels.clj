@@ -29,13 +29,16 @@
    the two boundary checks coincide.
 
      Valid:   [\"in\"] (crop \"220\") [\"out\"]"
-  (:require [bioscoop.error-handling :refer [accumulate-error]]))
+  (:require [bioscoop.error-handling :refer [accumulate-error]]
+            [bioscoop.domain.records :refer [get-input-labels get-output-labels]]))
 
 ;;; padded graphs
 
 (defn- labels-of [entry side]
-  (get (:filter entry)
-       (case side :input :input-labels :output :output-labels)))
+  (let [filter (:filter entry)]
+    (case side
+      :input  (get-input-labels filter)
+      :output (get-output-labels filter))))
 
 (defn- pad-count [entry side]
   (count (get (:signature entry)
