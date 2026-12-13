@@ -3,8 +3,9 @@
 
    Pad signatures are derived from the generated libavfilter table.
 
-   Facts live in resources/pads/avfilter-<major>.<minor>.edn. Option-dependent
-   pad counts are modelled by hand-written rules in bioscoop.domain.pads.rules.
+   Facts live in resources/extracted/avfilter-<major>.<minor>-pads.edn.
+   Option-dependent pad counts are modelled by hand-written rules in
+   bioscoop.domain.pads.rules.
 
    A resolved signature is
 
@@ -26,7 +27,7 @@
 
 (def ^:private table-resource
   "Classpath resource of the generated pad table."
-  "pads/avfilter-12.8.edn")
+  "extracted/avfilter-12.8-pads.edn")
 
 (defn- load-table
   "Read and parse the EDN pad table at `resource`.

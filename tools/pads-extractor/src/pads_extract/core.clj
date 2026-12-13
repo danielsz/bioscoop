@@ -3,7 +3,7 @@
 
   Run from tools/pads-extractor:
 
-      jolt run -m pads-extract.core -- ../../resources/pads/avfilter-12.8.edn
+      jolt run -m pads-extract.core -- ../../resources/extracted/avfilter-12.8-pads.edn
 
   The libavfilter/libavutil shared libraries are declared in deps.edn."
   (:require [clojure.java.io :as io]
@@ -102,8 +102,8 @@
 (defn -main [& [out]]
   (let [data                (table)
         [major minor _]     (version-parts (:avfilter-version data))
-        out                 (or out (str "../../resources/pads/avfilter-"
-                                          major "." minor ".edn"))
+        out                 (or out (str "../../resources/extracted/avfilter-"
+                                          major "." minor "-pads.edn"))
         file                (io/file out)]
     (io/make-parents file)
     (spit file (with-out-str (pp/pprint data)))

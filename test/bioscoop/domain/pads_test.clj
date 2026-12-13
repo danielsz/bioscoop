@@ -129,7 +129,7 @@
     (let [sig (pads/signature "not-a-filter" nil)]
       (is (= :unknown-filter (:status sig)))
       (is (= "not-a-filter" (:filter-name sig)))
-      (is (= "pads/avfilter-12.8.edn" (:table-resource sig)))
+      (is (= "extracted/avfilter-12.8-pads.edn" (:table-resource sig)))
       (is (string? (:explanation sig)))))
 
   (testing "diagnostic form preserves the status"

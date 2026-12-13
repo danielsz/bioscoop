@@ -1,7 +1,7 @@
 # pads-extractor
 
 Build-time tool that extracts FFmpeg `libavfilter` pad metadata into an EDN
-table consumed by Bioscoop's pad-aware validation (see `resources/pads/`).
+table consumed by Bioscoop's pad-aware validation (see `resources/extracted/`).
 
 It calls `av_filter_iterate` and the public pad accessors directly through
 Jolt's FFI — no C shim.
@@ -17,7 +17,7 @@ Jolt's FFI — no C shim.
 From this directory:
 
 ```sh
-jolt run -m pads-extract.core -- ../../resources/pads/avfilter-12.8.edn
+jolt run -m pads-extract.core -- ../../resources/extracted/avfilter-12.8-pads.edn
 ```
 
 The default output path is derived from the loaded libavfilter version, so
@@ -26,7 +26,7 @@ The default output path is derived from the loaded libavfilter version, so
 jolt run -m pads-extract.core
 ```
 
-writes `../../resources/pads/avfilter-<major>.<minor>.edn`.
+writes `../../resources/extracted/avfilter-<major>.<minor>-pads.edn`.
 
 ## Test
 
